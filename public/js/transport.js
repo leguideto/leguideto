@@ -82,6 +82,8 @@
         var l = choix.ligne;
         l.pts.forEach(function (p) {
           L.polyline(p, { pane: 'dessus', renderer: R.dessus, color: '#fff', weight: 10, interactive: false }).addTo(dessus);
+        });
+        l.pts.forEach(function (p) {
           L.polyline(p, { pane: 'dessus', renderer: R.dessus, color: couleur(l), weight: 6, interactive: false }).addTo(dessus);
         });
       }
