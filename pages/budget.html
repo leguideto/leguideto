@@ -40,27 +40,13 @@
           </div>
 
           <div class="calc-field">
-            <label for="calc-hood" data-fr="Quartier" data-en="Neighbourhood">Quartier</label>
-            <select id="calc-hood">
-              <option value="downtown" data-fr="Downtown Core" data-en="Downtown Core">Downtown Core</option>
-              <option value="northyork" selected>North York</option>
-              <option value="scarborough">Scarborough</option>
-              <option value="etobicoke">Etobicoke</option>
-              <option value="eastyork">East York</option>
-              <option value="york">York</option>
-            </select>
-          </div>
-
-          <div class="calc-field">
             <label for="calc-housing" data-fr="Logement" data-en="Housing">Logement</label>
             <select id="calc-housing">
-              <option value="room" data-fr="Chambre partagée" data-en="Shared room">Chambre partagée</option>
-              <option value="basement" data-fr="Sous-sol" data-en="Basement">Sous-sol</option>
-              <option value="br1" selected data-fr="1 chambre" data-en="1-bedroom">1 chambre</option>
-              <option value="br2" data-fr="2 chambres" data-en="2-bedroom">2 chambres</option>
-              <option value="br3" data-fr="3 chambres" data-en="3-bedroom">3 chambres</option>
-              <option value="br4" data-fr="4 chambres et plus" data-en="4-bedroom and up">4 chambres et plus</option>
+              <option value="br1" selected data-fr="1 chambre (2 341 $)" data-en="1 bedroom ($2,341)">1 chambre (2 341 $)</option>
+              <option value="br2" data-fr="2 chambres (3 069 $)" data-en="2 bedrooms ($3,069)">2 chambres (3 069 $)</option>
+              <option value="custom" data-fr="Autre : entre ton loyer" data-en="Other: enter your rent">Autre : entre ton loyer</option>
             </select>
+            <input type="number" id="calc-housing-custom" class="calc-custom hidden" min="0" step="10" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
           </div>
 
           <div class="calc-field">
@@ -89,7 +75,7 @@
             <label for="calc-childcare" data-fr="Garderie" data-en="Childcare">Garderie</label>
             <select id="calc-childcare">
               <option value="no" selected data-fr="Non" data-en="No">Non</option>
-              <option value="yes" data-fr="Oui (~$440/mois)" data-en="Yes (~$440/mo)">Oui (~$440/mois)</option>
+              <option value="yes" data-fr="Oui (460 $/mois au maximum)" data-en="Yes ($460/month at most)">Oui (460 $/mois au maximum)</option>
               <option value="custom" data-fr="Personnalisé" data-en="Custom">Personnalisé</option>
             </select>
             <input type="number" id="calc-childcare-custom" class="calc-custom hidden" min="0" step="10" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
@@ -128,7 +114,7 @@
             <tr>
               <td data-fr="🏠 Loyer" data-en="🏠 Rent">🏠 Loyer</td>
               <td class="amt" id="val-rent">$0</td>
-              <td><a class="src-link" href="https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q1-2026.pdf" target="_blank" rel="noopener">TRREB T1 2026</a></td>
+              <td><a class="src-link" href="https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf" target="_blank" rel="noopener">TRREB T3 2026</a></td>
             </tr>
             <tr>
               <td data-fr="🛒 Épicerie" data-en="🛒 Groceries">🛒 Épicerie</td>
@@ -158,7 +144,7 @@
             <tr id="row-childcare">
               <td data-fr="👶 Garderie" data-en="👶 Childcare">👶 Garderie</td>
               <td class="amt" id="val-childcare">$0</td>
-              <td><a class="src-link" href="https://www.ontario.ca/page/ontarios-early-years-and-child-care-annual-report-2025" target="_blank" rel="noopener">Ontario CWELCC 2026</a></td>
+              <td><a class="src-link" href="/garderies">22 $ par jour au maximum</a></td>
             </tr>
             <tr class="total-row">
               <td data-fr="💰 TOTAL ESTIMÉ" data-en="💰 ESTIMATED TOTAL">💰 TOTAL ESTIMÉ</td>

@@ -116,7 +116,7 @@ img { max-width: 100%; }
 .nav-links {
   display: none;
   list-style: none;
-  gap: 20px;
+  gap: 18px;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -176,7 +176,7 @@ img { max-width: 100%; }
 .mobile-menu a:hover { color: var(--red); text-decoration: none; }
 .mobile-menu a.active { color: var(--red); }
 
-@media (min-width: 1080px) {
+@media (min-width: 1160px) {
   .nav-links { display: flex; }
   .menu-btn { display: none; }
 }
@@ -978,100 +978,6 @@ a[href^="http"]:not(.btn):not(.photo-credit):not(.brand)::after {
 }
 .calc-table tr.hidden-row { display: none; }
 
-/* ============================================================
-   Toronto neighbourhood map
-   ============================================================ */
-#hood-map {
-  height: 600px;
-  width: 100%;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  z-index: 1;
-}
-/* Always-visible neighbourhood name labels (Leaflet permanent tooltips) */
-.hood-label {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  color: #1a1a1a;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
-  pointer-events: none;
-  white-space: nowrap;
-}
-.hood-label::before { display: none !important; }
-/* GeoJSON load-failure message */
-.map-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 600px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--gray);
-  padding: 30px;
-}
-.map-error h4 { font-size: 1.2rem; margin-bottom: 8px; }
-.map-error p { color: var(--muted); max-width: 46ch; }
-/* District colour legend */
-.district-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin: 14px 0 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.district-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.district-legend i {
-  width: 16px; height: 16px;
-  border-radius: 4px;
-  border: 1px solid #b9b9b9;
-  display: inline-block;
-}
-.hood-filters {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-.hood-filter {
-  background: var(--white);
-  border: 1.5px solid var(--line);
-  color: var(--ink);
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 14.5px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.hood-filter:hover { border-color: var(--red); color: var(--red); }
-.hood-filter.active {
-  background: #e8323c;
-  color: #fff;
-  border-color: #e8323c;
-}
-.hood-popup h4 { font-family: 'Fraunces', serif; font-size: 1.05rem; margin-bottom: 4px; }
-.hood-popup .zone {
-  display: inline-block;
-  background: #fff0f0;
-  color: var(--red);
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 11px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.hood-popup p { margin: 2px 0; font-size: 0.9rem; color: var(--muted); }
-
 /* ---------- Green "good news" highlight box ---------- */
 .tip.good {
   background: #eef8ee;
@@ -1097,3 +1003,131 @@ a[href^="http"]:not(.btn):not(.photo-credit):not(.brand)::after {
 /* ---------- Generic responsive comparison table ---------- */
 .responsive-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .responsive-table table { min-width: 480px; }
+
+/* ============================================================
+   Carte de Toronto (page Quartiers) — carte.js
+   ============================================================ */
+.carte-section { padding: 48px 0 64px; }
+.couches, .secteurs { display: flex; flex-wrap: wrap; gap: 8px; }
+.couche-btn, .secteur-btn {
+  font: 600 14.5px/1.2 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+.couche-btn:hover, .secteur-btn:hover { border-color: var(--ink); }
+.couche-btn[aria-pressed="true"], .secteur-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.couche-btn:focus-visible, .secteur-btn:focus-visible, .carte-retour:focus-visible, .fiche-quartier .lien:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.carte-form { display: flex; gap: 10px; margin: 18px 0 6px; max-width: 520px; }
+.carte-form input {
+  flex: 1; min-width: 0;
+  font: 400 16px 'DM Sans', sans-serif;
+  padding: 12px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+}
+.carte-form input:focus { outline: none; border-color: var(--ink); }
+.carte-form .btn { padding: 12px 22px; }
+.carte-reponse { min-height: 1.6em; font-size: 0.98rem; color: var(--ink); margin-bottom: 10px; }
+.carte-grille { display: grid; gap: 24px; }
+.carte-cadre { position: relative; }
+.carte-cadre svg { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: var(--radius); }
+.carte-panne { padding: 40px 24px; background: var(--gray); border-radius: var(--radius); }
+.carte-retour {
+  position: absolute; left: 12px; top: 12px;
+  font: 700 14px 'DM Sans', sans-serif;
+  background: var(--white); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  padding: 10px 16px; cursor: pointer;
+}
+.carte-retour[hidden], .secteurs[hidden] { display: none; }
+.secteurs { margin-top: 16px; }
+
+.carte-cadre .z { stroke: #fff; stroke-width: 1.4px; vector-effect: non-scaling-stroke; transition: opacity 0.25s ease; }
+.carte-cadre .z.clic { cursor: pointer; }
+.carte-cadre .z.clic:hover { filter: brightness(0.93); }
+.carte-cadre svg.zoom .z:not(.on) { opacity: 0.28; }
+.carte-cadre .z.vise { stroke: var(--ink); stroke-width: 3px; paint-order: stroke; }
+.carte-cadre [data-n].vise { fill: #ff6b72; }
+.carte-cadre .contour { fill: none; stroke: transparent; stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.carte-cadre .contour.on { stroke: var(--ink); }
+.carte-cadre text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: calc(var(--p) * 3);
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.carte-cadre .gros { font-size: calc(var(--p) * 21); }
+.carte-cadre .moyen { font-size: calc(var(--p) * 14); }
+.carte-cadre .ville { font-size: calc(var(--p) * 12); }
+.carte-cadre .ville.to { font-size: calc(var(--p) * 15); }
+.carte-cadre .code { font-size: calc(var(--p) * 12); font-weight: 500; opacity: 0; }
+.carte-cadre .repere { opacity: 0; pointer-events: none; }
+.carte-cadre .repere circle { r: calc(var(--p) * 5.5); fill: var(--ink); stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.carte-cadre .repere.fr circle { fill: var(--red); }
+.carte-cadre .repere .nom { font-size: calc(var(--p) * 12.5); }
+.carte-cadre svg.zoom .gros { opacity: 0; }
+.carte-cadre svg.zoom .repere.on { opacity: 1; }
+.carte-cadre svg.zoom .code.on { opacity: 0.55; }
+.carte-cadre .ligne { fill: none; stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.carte-cadre .ligne.blanc { stroke: #fff; stroke-width: 9px; }
+.carte-cadre .ligne.futur { stroke-dasharray: 3 8; }
+.carte-cadre .badge-ligne circle { r: calc(var(--p) * 11); stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.carte-cadre .badge-ligne .num { font-size: calc(var(--p) * 13); fill: #fff; stroke: none; }
+
+.carte-panneau h3 { font-size: 1.7rem; margin: 6px 0 10px; }
+.carte-panneau h4 { font: 700 1rem 'DM Sans', sans-serif; letter-spacing: 0; margin: 18px 0 4px; }
+.carte-panneau p { margin-bottom: 10px; }
+.carte-panneau ul { margin: 4px 0 10px 20px; }
+.carte-panneau li { margin-bottom: 5px; }
+.carte-panneau .etiquette { font-weight: 700; color: var(--red); font-size: 0.95rem; }
+.carte-panneau details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.carte-panneau summary { font-weight: 700; cursor: pointer; padding: 6px 0; }
+.carte-panneau details p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+.carte-panneau .lignes { list-style: none; margin-left: 0; }
+.carte-panneau .lignes li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.carte-panneau .lignes i { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 700 13px/24px 'DM Sans', sans-serif; text-align: center; margin-top: 1px; }
+.fiche-quartier:not(:empty) { background: var(--gray); border-radius: var(--radius); padding: 18px 20px; margin-top: 14px; }
+.fiche-quartier h4 { margin-top: 0; font-size: 1.15rem; }
+.fiche-quartier .lien { background: none; border: 0; padding: 8px 0; color: var(--red-dark); font: 700 1rem 'DM Sans', sans-serif; cursor: pointer; }
+.petit { font-size: 0.9rem; color: var(--muted); }
+.carte-section > .container > .petit { margin-top: 26px; }
+@media (min-width: 920px) {
+  .carte-grille { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+}
+
+/* ---------- Garderies et écoles, dates ---------- */
+.prix { display: flex; flex-wrap: wrap; gap: 12px 48px; margin: 6px 0 18px; }
+.prix strong { display: block; font: 600 3.2rem/1.1 'Fraunces', Georgia, serif; }
+.prix span { color: var(--muted); }
+.noms { columns: 2; column-gap: 36px; list-style: none; margin: 0 0 22px !important; }
+.noms li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--line); margin: 0 !important; }
+.etapes { margin: 0 0 18px 24px; }
+.etapes li { margin-bottom: 9px; padding-left: 4px; }
+.dates { list-style: none; margin: 0 0 24px !important; }
+.dates li { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0 !important; }
+.dates span { color: var(--muted); }
+.jours { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.jours span { background: var(--gray); border-radius: 999px; padding: 3px 12px; font-size: 0.95rem; color: var(--ink); }
+@media (max-width: 599px) { .noms { columns: 1; } }
+
+/* ---------- Bandeau Instagram ---------- */
+.insta-bande { background: #eef4fb; }
+.insta-bande .container { display: grid; gap: 24px; align-items: center; }
+.insta-bande h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: 12px; }
+.insta-bande p { color: var(--muted); max-width: 52ch; margin-bottom: 20px; }
+.insta-bande .mini { width: 100%; height: auto; display: block; }
+.head-insta { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--ink); font-size: 21px; }
+.head-insta:hover { color: var(--red); text-decoration: none; }
+.head-insta::after, .insta-bande .btn::after { content: none !important; }
+@media (min-width: 800px) { .insta-bande .container { grid-template-columns: 1fr 1fr; gap: 56px; } }
+@media (max-width: 480px) { .carte-form input { padding: 12px 14px; font-size: 16px; } .carte-form .btn { padding: 12px 15px; } }

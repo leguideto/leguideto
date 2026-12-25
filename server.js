@@ -23,6 +23,7 @@ const ROUTES = {
   '/directory': 'directory.html',
   '/map': 'map.html',
   '/toronto': 'toronto.html',
+  '/garderies': 'garderies.html',
   '/budget': 'budget.html',
   '/money': 'money.html',
   '/housing': 'housing.html',

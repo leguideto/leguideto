@@ -8,8 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
-  <!-- Leaflet (free, open-source map library) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body data-hero-alt="Toronto vue aérienne des quartiers / Toronto neighbourhoods aerial">
@@ -19,143 +17,272 @@
   <section class="page-head">
     <div class="container">
       <span class="eyebrow" data-fr="La ville, démystifiée" data-en="The city, demystified">La ville, démystifiée</span>
-      <h1 data-fr="Comprendre Toronto" data-en="Understanding Toronto">Comprendre Toronto</h1>
-      <p data-fr="Quand on arrive à Toronto, une des premières confusions c'est de savoir ce qu'est vraiment Toronto. Est-ce que Mississauga c'est Toronto ? Et Etobicoke ? Et Scarborough ? Voici les réponses claires." data-en="When you arrive in Toronto, one of the first confusions is understanding what Toronto actually is. Is Mississauga Toronto? What about Etobicoke? Scarborough? Here are clear answers.">Quand on arrive à Toronto, une des premières confusions c'est de savoir ce qu'est vraiment Toronto. Est-ce que Mississauga c'est Toronto ? Et Etobicoke ? Et Scarborough ? Voici les réponses claires.</p>
+      <h1 data-fr="La carte de Toronto" data-en="The map of Toronto">La carte de Toronto</h1>
+      <p data-fr="Est-ce qu’Etobicoke, c’est Toronto ? Et Mississauga ? Ton code postal, il dit quoi ? Explore la carte de nos vidéos Torontois 101." data-en="Is Etobicoke in Toronto? What about Mississauga? What does your postal code say? Explore the map from our Torontois 101 videos.">Est-ce qu’Etobicoke, c’est Toronto ? Et Mississauga ? Ton code postal, il dit quoi ? Explore la carte de nos vidéos Torontois 101.</p>
     </div>
   </section>
 
-  <!-- SECTION 1 — Toronto vs GTA -->
-  <section class="section">
-    <div class="container prose">
-      <h2 data-fr="Toronto vs le Grand Toronto — la confusion la plus fréquente" data-en="Toronto vs the GTA — the most common confusion">Toronto vs le Grand Toronto — la confusion la plus fréquente</h2>
-      <p data-fr="La <strong>Ville de Toronto</strong> est une municipalité précise, avec des frontières officielles. Le <strong>Grand Toronto (GTA)</strong> est une région beaucoup plus large qui regroupe plusieurs villes voisines — qui ne sont PAS Toronto." data-en="The <strong>City of Toronto</strong> is a specific municipality with official boundaries. The <strong>Greater Toronto Area (GTA)</strong> is a much larger region grouping several neighbouring cities — which are NOT Toronto.">La <strong>Ville de Toronto</strong> est une municipalité précise, avec des frontières officielles. Le <strong>Grand Toronto (GTA)</strong> est une région beaucoup plus large qui regroupe plusieurs villes voisines — qui ne sont PAS Toronto.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-fr="Dans la Ville de Toronto ✅" data-en="In the City of Toronto ✅">Dans la Ville de Toronto ✅</th>
-              <th data-fr="Dans le GTA mais PAS Toronto ❌" data-en="In the GTA but NOT Toronto ❌">Dans le GTA mais PAS Toronto ❌</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Downtown</td><td>Mississauga</td></tr>
-            <tr><td>North York</td><td>Brampton</td></tr>
-            <tr><td>Scarborough</td><td>Markham</td></tr>
-            <tr><td>Etobicoke</td><td>Vaughan</td></tr>
-            <tr><td>East York</td><td>Oakville</td></tr>
-            <tr><td>York</td><td>Richmond Hill</td></tr>
-          </tbody>
-        </table>
+  <!-- SECTION 1 — Interactive map (data and colours of the Torontois 101 reels) -->
+  <section class="section carte-section">
+    <div class="container" id="carte">
+      <div class="couches" role="group" aria-label="Carte / Map">
+        <button type="button" class="couche-btn" data-couche="codes" aria-pressed="true" data-fr="Codes postaux" data-en="Postal codes">Codes postaux</button>
+        <button type="button" class="couche-btn" data-couche="villes" aria-pressed="false" data-fr="Les 6 anciennes villes" data-en="The 6 former cities">Les 6 anciennes villes</button>
+        <button type="button" class="couche-btn" data-couche="quartiers" aria-pressed="false" data-fr="158 quartiers" data-en="158 neighbourhoods">158 quartiers</button>
+        <button type="button" class="couche-btn" data-couche="metro" aria-pressed="false" data-fr="Métro" data-en="Subway">Métro</button>
+        <button type="button" class="couche-btn" data-couche="gta" aria-pressed="false" data-fr="Grand Toronto" data-en="Greater Toronto">Grand Toronto</button>
       </div>
-
-      <div class="tip warn">
-        <p data-fr="⚠️ Quand quelqu'un dit « je vis à Toronto » en parlant de Mississauga — c'est une erreur fréquente. Ce sont deux villes différentes, avec deux administrations différentes." data-en="⚠️ When someone says “I live in Toronto” but means Mississauga — that's a common mistake. They are two different cities, with two different administrations.">⚠️ Quand quelqu'un dit « je vis à Toronto » en parlant de Mississauga — c'est une erreur fréquente. Ce sont deux villes différentes, avec deux administrations différentes.</p>
+      <form id="carte-form" class="carte-form" autocomplete="off">
+        <input id="carte-code" type="text" list="carte-quartiers" maxlength="60" data-fr="Code postal ou quartier" data-en="Postal code or area" placeholder="Code postal ou quartier" aria-label="Code postal ou quartier / Postal code or neighbourhood" />
+        <datalist id="carte-quartiers"></datalist>
+        <button type="submit" class="btn" data-fr="Chercher" data-en="Search">Chercher</button>
+      </form>
+      <p id="carte-reponse" class="carte-reponse" role="status" aria-live="polite"></p>
+      <div class="carte-grille">
+        <div class="carte-gauche">
+          <div class="carte-cadre">
+            <svg viewBox="0 0 1000 737" role="img" aria-label="Carte de Toronto / Map of Toronto"></svg>
+            <button type="button" id="carte-retour" class="carte-retour" hidden data-fr="Voir toute la ville" data-en="See the whole city">Voir toute la ville</button>
+          </div>
+          <div id="carte-secteurs" class="secteurs">
+            <button type="button" class="secteur-btn" data-s="downtown" aria-pressed="false" data-fr="Downtown" data-en="Downtown">Downtown</button>
+            <button type="button" class="secteur-btn" data-s="midtown" aria-pressed="false" data-fr="Midtown" data-en="Midtown">Midtown</button>
+            <button type="button" class="secteur-btn" data-s="ouest" aria-pressed="false" data-fr="West End" data-en="West End">West End</button>
+            <button type="button" class="secteur-btn" data-s="etobicoke" aria-pressed="false" data-fr="Etobicoke sud" data-en="South Etobicoke">Etobicoke sud</button>
+            <button type="button" class="secteur-btn" data-s="nordouest" aria-pressed="false" data-fr="Etobicoke centre et nord, Weston" data-en="Central and north Etobicoke, Weston">Etobicoke centre et nord, Weston</button>
+            <button type="button" class="secteur-btn" data-s="northyork" aria-pressed="false" data-fr="North York" data-en="North York">North York</button>
+            <button type="button" class="secteur-btn" data-s="est" aria-pressed="false" data-fr="L’est" data-en="The East">L’est</button>
+            <button type="button" class="secteur-btn" data-s="scarborough" aria-pressed="false" data-fr="Scarborough" data-en="Scarborough">Scarborough</button>
+          </div>
+        </div>
+        <div id="carte-panneau" class="carte-panneau">
+<article id="z-codes">
+<h3 data-fr="Choisis un secteur" data-en="Pick an area">Choisis un secteur</h3>
+<p data-fr="Ton code postal commence par M ? Tu habites à Toronto. Les deux premiers caractères te disent dans quelle partie de la ville." data-en="Does your postal code start with M? You live in Toronto. The first two characters tell you which part of the city.">Ton code postal commence par M ? Tu habites à Toronto. Les deux premiers caractères te disent dans quelle partie de la ville.</p>
+<p data-fr="Touche une couleur sur la carte, ou écris ton code postal au-dessus." data-en="Tap a colour on the map, or type your postal code above.">Touche une couleur sur la carte, ou écris ton code postal au-dessus.</p>
+<ul>
+  <li data-fr="<strong>M1</strong> : Scarborough" data-en="<strong>M1</strong>: Scarborough"><strong>M1</strong> : Scarborough</li>
+  <li data-fr="<strong>M2 et M3</strong> : North York" data-en="<strong>M2 and M3</strong>: North York"><strong>M2 et M3</strong> : North York</li>
+  <li data-fr="<strong>M4, M5 et M6</strong> : l’ancienne ville de Toronto, avec East York et York" data-en="<strong>M4, M5 and M6</strong>: the former City of Toronto, with East York and York"><strong>M4, M5 et M6</strong> : l’ancienne ville de Toronto, avec East York et York</li>
+  <li data-fr="<strong>M8 et M9</strong> : Etobicoke" data-en="<strong>M8 and M9</strong>: Etobicoke"><strong>M8 et M9</strong> : Etobicoke</li>
+</ul>
+<p class="petit" data-fr="C’est un repère : les limites des codes postaux ne suivent pas exactement celles des quartiers." data-en="This is a guide: postal code limits do not exactly follow neighbourhood limits.">C’est un repère : les limites des codes postaux ne suivent pas exactement celles des quartiers.</p>
+</article>
+<article id="z-villes" hidden>
+<h3 data-fr="Six villes devenues une" data-en="Six cities became one">Six villes devenues une</h3>
+<p data-fr="Avant 1998, il y avait six municipalités : l’ancienne ville de Toronto, East York, York, North York, Scarborough et Etobicoke. Chacune avait son maire et son conseil." data-en="Before 1998, there were six municipalities: the former City of Toronto, East York, York, North York, Scarborough and Etobicoke. Each had its own mayor and council.">Avant 1998, il y avait six municipalités : l’ancienne ville de Toronto, East York, York, North York, Scarborough et Etobicoke. Chacune avait son maire et son conseil.</p>
+<p data-fr="Le 1er janvier 1998, la province les a réunies en une seule ville." data-en="On January 1, 1998, the province merged them into one city.">Le 1er janvier 1998, la province les a réunies en une seule ville.</p>
+<p data-fr="C’est pour ça que les gens disent encore « j’habite à Scarborough » ou « à Etobicoke ». C’est bien Toronto." data-en="That is why people still say “I live in Scarborough” or “in Etobicoke”. It is all Toronto.">C’est pour ça que les gens disent encore « j’habite à Scarborough » ou « à Etobicoke ». C’est bien Toronto.</p>
+</article>
+<article id="z-quartiers" hidden>
+<h3 data-fr="158 quartiers officiels" data-en="158 official neighbourhoods">158 quartiers officiels</h3>
+<p data-fr="La Ville découpe Toronto en 158 quartiers. Avant 2022, il y en avait 140. Les couleurs servent seulement à les distinguer." data-en="The City divides Toronto into 158 neighbourhoods. Before 2022, there were 140. The colours only help tell them apart.">La Ville découpe Toronto en 158 quartiers. Avant 2022, il y en avait 140. Les couleurs servent seulement à les distinguer.</p>
+<p data-fr="Touche un quartier, ou écris son nom au-dessus." data-en="Tap a neighbourhood, or type its name above.">Touche un quartier, ou écris son nom au-dessus.</p>
+<div id="fiche-quartier" class="fiche-quartier" aria-live="polite"></div>
+</article>
+<article id="z-metro" hidden>
+<h3 data-fr="Métro et train léger" data-en="Subway and light rail">Métro et train léger</h3>
+<ul class="lignes">
+<li data-fr="<i style='background:#f0b400'>1</i>Yonge-University" data-en="<i style='background:#f0b400'>1</i>Yonge-University"><i style='background:#f0b400'>1</i>Yonge-University</li>
+<li data-fr="<i style='background:#00a050'>2</i>Bloor-Danforth" data-en="<i style='background:#00a050'>2</i>Bloor-Danforth"><i style='background:#00a050'>2</i>Bloor-Danforth</li>
+<li data-fr="<i style='background:#a51e87'>4</i>Sheppard" data-en="<i style='background:#a51e87'>4</i>Sheppard"><i style='background:#a51e87'>4</i>Sheppard</li>
+<li data-fr="<i style='background:#f07d00'>5</i>Eglinton, de Mount Dennis à Kennedy" data-en="<i style='background:#f07d00'>5</i>Eglinton, from Mount Dennis to Kennedy"><i style='background:#f07d00'>5</i>Eglinton, de Mount Dennis à Kennedy</li>
+<li data-fr="<i style='background:#8c8c8c'>6</i>Finch West, jusqu’à Humber College" data-en="<i style='background:#8c8c8c'>6</i>Finch West, to Humber College"><i style='background:#8c8c8c'>6</i>Finch West, jusqu’à Humber College</li>
+<li data-fr="<i style='background:#0073c8'>O</i>Ligne Ontario, en construction (années 2030)" data-en="<i style='background:#0073c8'>O</i>Ontario Line, under construction (2030s)"><i style='background:#0073c8'>O</i>Ligne Ontario, en construction (années 2030)</li>
+</ul>
+<p data-fr="La ligne 3, à Scarborough, a fermé en 2023." data-en="Line 3, in Scarborough, closed in 2023.">La ligne 3, à Scarborough, a fermé en 2023.</p>
+<p><a href="https://www.ttc.ca/routes-and-schedules" target="_blank" rel="noopener" data-fr="Plans et horaires de la TTC" data-en="TTC maps and schedules">Plans et horaires de la TTC</a></p>
+</article>
+<article id="z-gta" hidden>
+<h3 data-fr="Le Grand Toronto (GTA)" data-en="The Greater Toronto Area (GTA)">Le Grand Toronto (GTA)</h3>
+<p data-fr="C’est la Ville de Toronto, plus quatre régions autour. Chaque ville a son maire et ses services." data-en="It is the City of Toronto plus four regions around it. Each city has its own mayor and services.">C’est la Ville de Toronto, plus quatre régions autour. Chaque ville a son maire et ses services.</p>
+<ul class="lignes">
+<li data-fr="<i style='background:#ff6b72'></i>Ville de Toronto (codes en M)" data-en="<i style='background:#ff6b72'></i>City of Toronto (M codes)"><i style='background:#ff6b72'></i>Ville de Toronto (codes en M)</li>
+<li data-fr="<i style='background:#ffc88c'></i>Peel : Mississauga, Brampton, Caledon" data-en="<i style='background:#ffc88c'></i>Peel: Mississauga, Brampton, Caledon"><i style='background:#ffc88c'></i>Peel : Mississauga, Brampton, Caledon</li>
+<li data-fr="<i style='background:#afdea5'></i>Halton : Oakville, Burlington, Milton, Halton Hills" data-en="<i style='background:#afdea5'></i>Halton: Oakville, Burlington, Milton, Halton Hills"><i style='background:#afdea5'></i>Halton : Oakville, Burlington, Milton, Halton Hills</li>
+<li data-fr="<i style='background:#cdb9f0'></i>York : Vaughan, Markham, Richmond Hill et six autres" data-en="<i style='background:#cdb9f0'></i>York: Vaughan, Markham, Richmond Hill and six more"><i style='background:#cdb9f0'></i>York : Vaughan, Markham, Richmond Hill et six autres</li>
+<li data-fr="<i style='background:#a9d3f5'></i>Durham : Pickering, Ajax, Whitby, Oshawa et quatre autres" data-en="<i style='background:#a9d3f5'></i>Durham: Pickering, Ajax, Whitby, Oshawa and four more"><i style='background:#a9d3f5'></i>Durham : Pickering, Ajax, Whitby, Oshawa et quatre autres</li>
+</ul>
+<p data-fr="Le savais-tu ? L’aéroport Pearson est à Mississauga, pas à Toronto." data-en="Did you know? Pearson Airport is in Mississauga, not in Toronto.">Le savais-tu ? L’aéroport Pearson est à Mississauga, pas à Toronto.</p>
+</article>
+<article id="z-downtown" hidden>
+<span class="etiquette" data-fr="Codes en M5, le plus souvent" data-en="Mostly M5 codes">Codes en M5, le plus souvent</span>
+<h3 data-fr="Downtown" data-en="Downtown">Downtown</h3>
+<p data-fr="De la rue Bathurst à la rivière Don, et du lac jusqu’aux voies ferrées au nord de Bloor. La Ville compte 17 km²." data-en="From Bathurst Street to the Don River, and from the lake to the railway tracks north of Bloor. The City counts 17 km².">De la rue Bathurst à la rivière Don, et du lac jusqu’aux voies ferrées au nord de Bloor. La Ville compte 17 km².</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="Lignes 1 et 2 du métro. Streetcars sur Queen, King et Spadina. À Union Station : métro, trains GO, VIA Rail et UP Express vers l’aéroport Pearson en 28 minutes." data-en="Subway lines 1 and 2. Streetcars on Queen, King and Spadina. At Union Station: subway, GO trains, VIA Rail and the UP Express to Pearson Airport in 28 minutes.">Lignes 1 et 2 du métro. Streetcars sur Queen, King et Spadina. À Union Station : métro, trains GO, VIA Rail et UP Express vers l’aéroport Pearson en 28 minutes.</p>
+<h4 data-fr="À voir" data-en="What to see">À voir</h4>
+<ul>
+  <li data-fr="Marché St. Lawrence et Distillery District" data-en="St. Lawrence Market and the Distillery District">Marché St. Lawrence et Distillery District</li>
+  <li data-fr="Kensington Market, un lieu historique national" data-en="Kensington Market, a national historic site">Kensington Market, un lieu historique national</li>
+  <li data-fr="Musée royal de l’Ontario et Université de Toronto" data-en="Royal Ontario Museum and University of Toronto">Musée royal de l’Ontario et Université de Toronto</li>
+  <li data-fr="Harbourfront et les traversiers vers les îles" data-en="Harbourfront and the ferries to the islands">Harbourfront et les traversiers vers les îles</li>
+</ul>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="Centre francophone du Grand Toronto (555, rue Richmond Ouest), Alliance Française (24, chemin Spadina) et Centre ON y va pour les familles (20, avenue Lower Spadina)." data-en="Centre francophone du Grand Toronto (555 Richmond St W), Alliance Française (24 Spadina Rd) and the ON y va centre for families (20 Lower Spadina Ave).">Centre francophone du Grand Toronto (555, rue Richmond Ouest), Alliance Française (24, chemin Spadina) et Centre ON y va pour les familles (20, avenue Lower Spadina).</p>
+<p><a class="insta" href="https://www.instagram.com/leguideto/" target="_blank" rel="noopener" data-fr="Voir la vidéo Downtown sur Instagram" data-en="Watch the Downtown video on Instagram">Voir la vidéo Downtown sur Instagram</a></p>
+<details>
+<summary data-fr="Les 15 quartiers officiels" data-en="The 15 official neighbourhoods">Les 15 quartiers officiels</summary>
+<p>Annex, Bay-Cloverhill, Cabbagetown-South St.James Town, Church-Wellesley, Downtown Yonge East, Fort York-Liberty Village, Harbourfront-CityPlace, Kensington-Chinatown, Moss Park, North St.James Town, Regent Park, St Lawrence-East Bayfront-The Islands, University, Wellington Place, Yonge-Bay Corridor.</p>
+</details>
+</article>
+<article id="z-midtown" hidden>
+<span class="etiquette" data-fr="Codes en M4 ou M5" data-en="M4 or M5 codes">Codes en M4 ou M5</span>
+<h3 data-fr="Midtown" data-en="Midtown">Midtown</h3>
+<p data-fr="Autour de Yonge et Eglinton : de Blythwood Road au sentier Beltline, et de Chaplin Crescent jusqu’à l’est de Bayview. Notre visite descend un peu plus au sud, jusqu’à Casa Loma." data-en="Around Yonge and Eglinton: from Blythwood Road to the Beltline Trail, and from Chaplin Crescent to just east of Bayview. Our tour goes a little further south, to Casa Loma.">Autour de Yonge et Eglinton : de Blythwood Road au sentier Beltline, et de Chaplin Crescent jusqu’à l’est de Bayview. Notre visite descend un peu plus au sud, jusqu’à Casa Loma.</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="Ligne 1 sous Yonge, ligne 5 sur Eglinton (ouverte en février 2026) et streetcar 512 sur St. Clair." data-en="Line 1 under Yonge, line 5 on Eglinton (opened in February 2026) and the 512 streetcar on St. Clair.">Ligne 1 sous Yonge, ligne 5 sur Eglinton (ouverte en février 2026) et streetcar 512 sur St. Clair.</p>
+<h4 data-fr="À voir" data-en="What to see">À voir</h4>
+<ul>
+  <li data-fr="Sentier Beltline : 4,5 km sur une ancienne voie ferrée" data-en="Beltline Trail: 4.5 km on a former railway line">Sentier Beltline : 4,5 km sur une ancienne voie ferrée</li>
+  <li data-fr="Cimetière Mount Pleasant, lieu historique national" data-en="Mount Pleasant Cemetery, a national historic site">Cimetière Mount Pleasant, lieu historique national</li>
+  <li data-fr="Casa Loma, et le musée Spadina juste à côté (entrée générale gratuite)" data-en="Casa Loma, and Spadina Museum next door (free general admission)">Casa Loma, et le musée Spadina juste à côté (entrée générale gratuite)</li>
+  <li data-fr="Marché fermier du Brick Works, le samedi" data-en="Brick Works farmers’ market, on Saturdays">Marché fermier du Brick Works, le samedi</li>
+</ul>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="La bibliothèque Northern District, près de Yonge et Eglinton : grande collection en français pour les enfants, les ados et les adultes." data-en="Northern District library, near Yonge and Eglinton: a large French collection for children, teens and adults.">La bibliothèque Northern District, près de Yonge et Eglinton : grande collection en français pour les enfants, les ados et les adultes.</p>
+<details>
+<summary data-fr="Les 13 quartiers officiels" data-en="The 13 official neighbourhoods">Les 13 quartiers officiels</summary>
+<p>Bedford Park-Nortown, Casa Loma, Forest Hill South, Lawrence Park North, Lawrence Park South, Leaside-Bennington, Mount Pleasant East, North Toronto, Rosedale-Moore Park, South Eglinton-Davisville, Thorncliffe Park, Yonge-Eglinton, Yonge-St.Clair.</p>
+</details>
+</article>
+<article id="z-ouest" hidden>
+<span class="etiquette" data-fr="Codes en M6" data-en="M6 codes">Codes en M6</span>
+<h3 data-fr="West End" data-en="West End">West End</h3>
+<p data-fr="Du lac jusqu’à Yorkdale et, en gros, de la rue Bathurst à la rivière Humber." data-en="From the lake up to Yorkdale and, roughly, from Bathurst Street to the Humber River.">Du lac jusqu’à Yorkdale et, en gros, de la rue Bathurst à la rivière Humber.</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="Ligne 2, de Christie à Jane. Près de la station Dundas West, l’UP Express va à l’aéroport." data-en="Line 2, from Christie to Jane. Near Dundas West station, the UP Express goes to the airport.">Ligne 2, de Christie à Jane. Près de la station Dundas West, l’UP Express va à l’aéroport.</p>
+<h4 data-fr="À voir" data-en="What to see">À voir</h4>
+<ul>
+  <li data-fr="Little Italy (College), Little Portugal (Dundas), Koreatown (Bloor) et Roncesvalles" data-en="Little Italy (College), Little Portugal (Dundas), Koreatown (Bloor) and Roncesvalles">Little Italy (College), Little Portugal (Dundas), Koreatown (Bloor) et Roncesvalles</li>
+  <li data-fr="High Park, gratuit, et ses cerisiers au printemps" data-en="High Park, free, with cherry blossoms in spring">High Park, gratuit, et ses cerisiers au printemps</li>
+  <li data-fr="La plage Sunnyside, au bord du lac" data-en="Sunnyside Beach, on the lake">La plage Sunnyside, au bord du lac</li>
+  <li data-fr="Wychwood Barns : marché fermier le samedi" data-en="Wychwood Barns: farmers’ market on Saturdays">Wychwood Barns : marché fermier le samedi</li>
+</ul>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="Au 330, avenue Lansdowne : deux écoles secondaires de langue française et la radio CHOQ FM 105.1." data-en="At 330 Lansdowne Avenue: two French-language high schools and the radio station CHOQ FM 105.1.">Au 330, avenue Lansdowne : deux écoles secondaires de langue française et la radio CHOQ FM 105.1.</p>
+<details>
+<summary data-fr="Les 31 quartiers officiels" data-en="The 31 official neighbourhoods">Les 31 quartiers officiels</summary>
+<p>Beechborough-Greenbrook, Briar Hill-Belgravia, Brookhaven-Amesbury, Caledonia-Fairbank, Corso Italia-Davenport, Dovercourt Village, Dufferin Grove, Englemount-Lawrence, Forest Hill North, High Park North, High Park-Swansea, Humewood-Cedarvale, Junction Area, Junction-Wallace Emerson, Keelesdale-Eglinton West, Lambton Baby Point, Little Portugal, Maple Leaf, Mount Dennis, Oakwood Village, Palmerston-Little Italy, Rockcliffe-Smythe, Roncesvalles, Runnymede-Bloor West Village, Rustic, South Parkdale, Trinity-Bellwoods, West Queen West, Weston-Pelham Park, Wychwood, Yorkdale-Glen Park.</p>
+</details>
+</article>
+<article id="z-etobicoke" hidden>
+<span class="etiquette" data-fr="Codes en M8" data-en="M8 codes">Codes en M8</span>
+<h3 data-fr="Etobicoke sud" data-en="South Etobicoke">Etobicoke sud</h3>
+<p data-fr="De la rivière Humber au ruisseau Etobicoke, et du lac jusqu’aux environs de Bloor. Après le ruisseau, c’est Mississauga." data-en="From the Humber River to Etobicoke Creek, and from the lake to around Bloor. Past the creek, it is Mississauga.">De la rivière Humber au ruisseau Etobicoke, et du lac jusqu’aux environs de Bloor. Après le ruisseau, c’est Mississauga.</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="Ligne 2 : Old Mill, Royal York, Islington et Kipling. Streetcar 507 sur Lake Shore. Trains GO à Mimico et Long Branch." data-en="Line 2: Old Mill, Royal York, Islington and Kipling. The 507 streetcar on Lake Shore. GO trains at Mimico and Long Branch.">Ligne 2 : Old Mill, Royal York, Islington et Kipling. Streetcar 507 sur Lake Shore. Trains GO à Mimico et Long Branch.</p>
+<h4 data-fr="À voir" data-en="What to see">À voir</h4>
+<ul>
+  <li data-fr="Old Mill et son pont de 1916" data-en="Old Mill and its 1916 bridge">Old Mill et son pont de 1916</li>
+  <li data-fr="Humber Bay Shores et son jardin de papillons" data-en="Humber Bay Shores and its butterfly garden">Humber Bay Shores et son jardin de papillons</li>
+  <li data-fr="Parc Colonel Samuel Smith : sentier de patin gratuit en hiver" data-en="Colonel Samuel Smith Park: free skating trail in winter">Parc Colonel Samuel Smith : sentier de patin gratuit en hiver</li>
+  <li data-fr="Plage Marie Curtis, surveillée l’été" data-en="Marie Curtis beach, with lifeguards in summer">Plage Marie Curtis, surveillée l’été</li>
+</ul>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="Deux écoles élémentaires de langue française : Sainte-Marguerite-d’Youville, sur Royal York, et Micheline-Saint-Cyr, près de Long Branch." data-en="Two French-language elementary schools: Sainte-Marguerite-d’Youville, on Royal York, and Micheline-Saint-Cyr, near Long Branch.">Deux écoles élémentaires de langue française : Sainte-Marguerite-d’Youville, sur Royal York, et Micheline-Saint-Cyr, près de Long Branch.</p>
+<details>
+<summary data-fr="Les 7 quartiers officiels" data-en="The 7 official neighbourhoods">Les 7 quartiers officiels</summary>
+<p>Alderwood, Humber Bay Shores, Kingsway South, Long Branch, Mimico-Queensway, New Toronto, Stonegate-Queensway.</p>
+</details>
+</article>
+<article id="z-nordouest" hidden>
+<span class="etiquette" data-fr="Codes en M9" data-en="M9 codes">Codes en M9</span>
+<h3 data-fr="Etobicoke centre et nord, Weston" data-en="Central and north Etobicoke, Weston">Etobicoke centre et nord, Weston</h3>
+<p data-fr="Dix codes, au nord de Bloor et jusqu’à Steeles, dans l’ouest de la ville." data-en="Ten codes, north of Bloor and up to Steeles, in the west of the city.">Dix codes, au nord de Bloor et jusqu’à Steeles, dans l’ouest de la ville.</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="La ligne 6 relie Finch West à Humber College." data-en="Line 6 links Finch West to Humber College.">La ligne 6 relie Finch West à Humber College.</p>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="Cette fiche est en préparation. Une adresse à proposer ? <a href='/about'>Écris-nous</a>." data-en="This card is being prepared. Know a good address? <a href='/about'>Write to us</a>.">Cette fiche est en préparation. Une adresse à proposer ? <a href='/about'>Écris-nous</a>.</p>
+<details>
+<summary data-fr="Les 19 quartiers officiels" data-en="The 19 official neighbourhoods">Les 19 quartiers officiels</summary>
+<p>Edenbridge-Humber Valley, Elms-Old Rexdale, Eringate-Centennial-West Deane, Etobicoke City Centre, Etobicoke West Mall, Humber Heights-Westmount, Humber Summit, Humbermede, Islington, Kingsview Village-The Westway, Markland Wood, Mount Olive-Silverstone-Jamestown, Pelmo Park-Humberlea, Princess-Rosethorn, Rexdale-Kipling, Thistletown-Beaumond Heights, West Humber-Clairville, Weston, Willowridge-Martingrove-Richview.</p>
+</details>
+</article>
+<article id="z-northyork" hidden>
+<span class="etiquette" data-fr="Codes en M2 et M3" data-en="M2 and M3 codes">Codes en M2 et M3</span>
+<h3 data-fr="North York" data-en="North York">North York</h3>
+<p data-fr="De la rivière Humber à Victoria Park, et de Steeles jusqu’aux environs d’Eglinton." data-en="From the Humber River to Victoria Park, and from Steeles to around Eglinton.">De la rivière Humber à Victoria Park, et de Steeles jusqu’aux environs d’Eglinton.</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="Ligne 1 sous Yonge jusqu’à Finch, ligne 4 de Sheppard-Yonge à Don Mills, et ligne 6 à partir de Finch West." data-en="Line 1 under Yonge up to Finch, line 4 from Sheppard-Yonge to Don Mills, and line 6 from Finch West.">Ligne 1 sous Yonge jusqu’à Finch, ligne 4 de Sheppard-Yonge à Don Mills, et ligne 6 à partir de Finch West.</p>
+<h4 data-fr="À voir" data-en="What to see">À voir</h4>
+<ul>
+  <li data-fr="Mel Lastman Square : patinoire gratuite en hiver" data-en="Mel Lastman Square: free ice rink in winter">Mel Lastman Square : patinoire gratuite en hiver</li>
+  <li data-fr="Musée Gibson House, entrée gratuite" data-en="Gibson House Museum, free admission">Musée Gibson House, entrée gratuite</li>
+  <li data-fr="Earl Bales : ski et planche en ville" data-en="Earl Bales: skiing and snowboarding in the city">Earl Bales : ski et planche en ville</li>
+  <li data-fr="Edwards Gardens, gratuit, et musée Aga Khan, gratuit le mercredi de 16 h à 20 h" data-en="Edwards Gardens, free, and the Aga Khan Museum, free on Wednesdays from 4 to 8 p.m.">Edwards Gardens, gratuit, et musée Aga Khan, gratuit le mercredi de 16 h à 20 h</li>
+</ul>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="Deux écoles secondaires de langue française : Étienne-Brûlé, sur Banbury, et Monseigneur-de-Charbonnel, près de Finch. La bibliothèque North York Central a aussi beaucoup de livres en français." data-en="Two French-language high schools: Étienne-Brûlé, on Banbury, and Monseigneur-de-Charbonnel, near Finch. North York Central library also has many books in French.">Deux écoles secondaires de langue française : Étienne-Brûlé, sur Banbury, et Monseigneur-de-Charbonnel, près de Finch. La bibliothèque North York Central a aussi beaucoup de livres en français.</p>
+<details>
+<summary data-fr="Les 28 quartiers officiels" data-en="The 28 official neighbourhoods">Les 28 quartiers officiels</summary>
+<p>Avondale, Banbury-Don Mills, Bathurst Manor, Bayview Village, Bayview Woods-Steeles, Black Creek, Bridle Path-Sunnybrook-York Mills, Clanton Park, Don Valley Village, Downsview, East Willowdale, Fenside-Parkwoods, Flemingdon Park, Glenfield-Jane Heights, Henry Farm, Hillcrest Village, Lansing-Westgate, Newtonbrook East, Newtonbrook West, Oakdale-Beverley Heights, Parkwoods-O'Connor Hills, Pleasant View, St.Andrew-Windfields, Victoria Village, Westminster-Branson, Willowdale West, Yonge-Doris, York University Heights.</p>
+</details>
+</article>
+<article id="z-est" hidden>
+<span class="etiquette" data-fr="Codes en M4, à l’est de la rivière Don" data-en="M4 codes, east of the Don River">Codes en M4, à l’est de la rivière Don</span>
+<h3 data-fr="L’est" data-en="The East">L’est</h3>
+<p data-fr="De la rivière Don à Victoria Park, et du lac jusqu’à East York." data-en="From the Don River to Victoria Park, and from the lake up to East York.">De la rivière Don à Victoria Park, et du lac jusqu’à East York.</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="Ligne 2 sur Danforth, de Broadview à Main Street. Streetcar 501 sur Queen et 506 sur Gerrard." data-en="Line 2 along Danforth, from Broadview to Main Street. The 501 streetcar on Queen and the 506 on Gerrard.">Ligne 2 sur Danforth, de Broadview à Main Street. Streetcar 501 sur Queen et 506 sur Gerrard.</p>
+<h4 data-fr="À voir" data-en="What to see">À voir</h4>
+<ul>
+  <li data-fr="Greektown, près des stations Chester et Pape" data-en="Greektown, near Chester and Pape stations">Greektown, près des stations Chester et Pape</li>
+  <li data-fr="Riverdale Park East, pour la vue sur le centre-ville" data-en="Riverdale Park East, for the downtown view">Riverdale Park East, pour la vue sur le centre-ville</li>
+  <li data-fr="Gerrard India Bazaar et Leslieville" data-en="Gerrard India Bazaar and Leslieville">Gerrard India Bazaar et Leslieville</li>
+  <li data-fr="The Beaches : promenade en bois et deux plages surveillées l’été" data-en="The Beaches: a boardwalk and two beaches with lifeguards in summer">The Beaches : promenade en bois et deux plages surveillées l’été</li>
+</ul>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="École secondaire Michelle-O’Bonsawin, avenue Mountjoy." data-en="Michelle-O’Bonsawin high school, on Mountjoy Avenue.">École secondaire Michelle-O’Bonsawin, avenue Mountjoy.</p>
+<details>
+<summary data-fr="Les 15 quartiers officiels" data-en="The 15 official neighbourhoods">Les 15 quartiers officiels</summary>
+<p>Blake-Jones, Broadview North, Danforth, Danforth East York, East End-Danforth, Greenwood-Coxwell, North Riverdale, O'Connor-Parkview, Old East York, Playter Estates-Danforth, South Riverdale, Taylor-Massey, The Beaches, Woodbine Corridor, Woodbine-Lumsden.</p>
+</details>
+</article>
+<article id="z-scarborough" hidden>
+<span class="etiquette" data-fr="Codes en M1" data-en="M1 codes">Codes en M1</span>
+<h3 data-fr="Scarborough" data-en="Scarborough">Scarborough</h3>
+<p data-fr="De Victoria Park à Pickering, et du lac jusqu’à Steeles." data-en="From Victoria Park to Pickering, and from the lake up to Steeles.">De Victoria Park à Pickering, et du lac jusqu’à Steeles.</p>
+<h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
+<p data-fr="À Kennedy, les lignes 2 et 5 se rejoignent. De là, une voie réservée aux bus, ouverte en septembre 2026, mène à Scarborough Centre." data-en="Lines 2 and 5 meet at Kennedy. From there, a bus-only road opened in September 2026 leads to Scarborough Centre.">À Kennedy, les lignes 2 et 5 se rejoignent. De là, une voie réservée aux bus, ouverte en septembre 2026, mène à Scarborough Centre.</p>
+<h4 data-fr="À voir" data-en="What to see">À voir</h4>
+<ul>
+  <li data-fr="Scarborough Bluffs : 15 km de falaises. En haut, reste derrière les clôtures" data-en="Scarborough Bluffs: 15 km of cliffs. At the top, stay behind the fences">Scarborough Bluffs : 15 km de falaises. En haut, reste derrière les clôtures</li>
+  <li data-fr="Guild Park et son théâtre en plein air" data-en="Guild Park and its open-air theatre">Guild Park et son théâtre en plein air</li>
+  <li data-fr="Zoo de Toronto, le plus grand du Canada" data-en="Toronto Zoo, the largest in Canada">Zoo de Toronto, le plus grand du Canada</li>
+  <li data-fr="Parc urbain national de la Rouge, gratuit toute l’année" data-en="Rouge National Urban Park, free all year">Parc urbain national de la Rouge, gratuit toute l’année</li>
+</ul>
+<h4 data-fr="En français" data-en="In French">En français</h4>
+<p data-fr="École secondaire Père-Philippe-Lamarche, sur Eglinton. Elle offre aussi le Baccalauréat International." data-en="Père-Philippe-Lamarche high school, on Eglinton. It also offers the International Baccalaureate.">École secondaire Père-Philippe-Lamarche, sur Eglinton. Elle offre aussi le Baccalauréat International.</p>
+<details>
+<summary data-fr="Les 30 quartiers officiels" data-en="The 30 official neighbourhoods">Les 30 quartiers officiels</summary>
+<p>Agincourt North, Agincourt South-Malvern West, Bendale South, Bendale-Glen Andrew, Birchcliffe-Cliffside, Centennial Scarborough, Clairlea-Birchmount, Cliffcrest, Dorset Park, East L'Amoreaux, Eglinton East, Golfdale-Cedarbrae-Woburn, Guildwood, Highland Creek, Ionview, Kennedy Park, L'Amoreaux West, Malvern East, Malvern West, Milliken, Morningside, Morningside Heights, Oakridge, Scarborough Village, Steeles, Tam O'Shanter-Sullivan, West Hill, West Rouge, Wexford/Maryvale, Woburn North.</p>
+</details>
+</article>
+        </div>
       </div>
-      <p><a href="https://www.toronto.ca" target="_blank" rel="noopener" data-fr="Site officiel de la Ville de Toronto" data-en="Official City of Toronto website">Site officiel de la Ville de Toronto</a></p>
+      <p class="petit" data-fr="Sources : <a href='https://open.toronto.ca' target='_blank' rel='noopener'>Ville de Toronto, données ouvertes</a> (quartiers, anciennes municipalités, lignes de la TTC) et <a href='https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-fra.cfm' target='_blank' rel='noopener'>Statistique Canada, 2021</a> (codes postaux). Les points sur la carte sont approximatifs. Informations vérifiées en décembre 2026." data-en="Sources: <a href='https://open.toronto.ca' target='_blank' rel='noopener'>City of Toronto Open Data</a> (neighbourhoods, former municipalities, TTC lines) and <a href='https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-eng.cfm' target='_blank' rel='noopener'>Statistics Canada, 2021</a> (postal codes). Points on the map are approximate. Information checked in December 2026.">Sources : <a href='https://open.toronto.ca' target='_blank' rel='noopener'>Ville de Toronto, données ouvertes</a> (quartiers, anciennes municipalités, lignes de la TTC) et <a href='https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-fra.cfm' target='_blank' rel='noopener'>Statistique Canada, 2021</a> (codes postaux). Les points sur la carte sont approximatifs. Informations vérifiées en décembre 2026.</p>
     </div>
   </section>
 
-  <!-- SECTION 2 — Amalgamation -->
+  <!-- SECTION 2 — Choosing a neighbourhood -->
   <section class="section gray-bg">
     <div class="container prose">
-      <h2 data-fr="Pourquoi Etobicoke et Scarborough semblent des villes — l'amalgamation de 1998" data-en="Why Etobicoke and Scarborough feel like cities — the 1998 amalgamation">Pourquoi Etobicoke et Scarborough semblent des villes — l'amalgamation de 1998</h2>
-      <p data-fr="Avant 1998, Toronto était composée de 6 municipalités séparées :" data-en="Before 1998, Toronto was made up of 6 separate municipalities:">Avant 1998, Toronto était composée de 6 municipalités séparées :</p>
-      <ul>
-        <li data-fr="🏙️ <strong>Old Toronto</strong> — le centre historique, ce qu'on appelle « downtown »." data-en="🏙️ <strong>Old Toronto</strong> — the historic core, what people call “downtown.”">🏙️ <strong>Old Toronto</strong> — le centre historique, ce qu'on appelle « downtown ».</li>
-        <li data-fr="🌳 <strong>North York</strong> — au nord, plus suburbain." data-en="🌳 <strong>North York</strong> — to the north, more suburban.">🌳 <strong>North York</strong> — au nord, plus suburbain.</li>
-        <li data-fr="🌊 <strong>Scarborough</strong> — à l'est, très multiculturel." data-en="🌊 <strong>Scarborough</strong> — to the east, very multicultural.">🌊 <strong>Scarborough</strong> — à l'est, très multiculturel.</li>
-        <li data-fr="🏘️ <strong>Etobicoke</strong> — à l'ouest, près du lac Ontario." data-en="🏘️ <strong>Etobicoke</strong> — to the west, near Lake Ontario.">🏘️ <strong>Etobicoke</strong> — à l'ouest, près du lac Ontario.</li>
-        <li data-fr="🏡 <strong>East York</strong> — entre downtown et Scarborough." data-en="🏡 <strong>East York</strong> — between downtown and Scarborough.">🏡 <strong>East York</strong> — entre downtown et Scarborough.</li>
-        <li data-fr="🌆 <strong>York</strong> — entre downtown et North York." data-en="🌆 <strong>York</strong> — between downtown and North York.">🌆 <strong>York</strong> — entre downtown et North York.</li>
-      </ul>
-      <p data-fr="En 1998, le gouvernement provincial a fusionné ces 6 villes en une seule : la Ville de Toronto. C'est pourquoi les gens disent encore « j'habite à Etobicoke » ou « je viens de North York » — ces noms existent toujours culturellement, même si, sur le plan administratif, ce sont des quartiers de Toronto." data-en="In 1998, the provincial government merged these 6 cities into one: the City of Toronto. That's why people still say “I live in Etobicoke” or “I'm from North York” — these names still exist culturally, even though administratively they are neighbourhoods of Toronto.">En 1998, le gouvernement provincial a fusionné ces 6 villes en une seule : la Ville de Toronto. C'est pourquoi les gens disent encore « j'habite à Etobicoke » ou « je viens de North York » — ces noms existent toujours culturellement, même si, sur le plan administratif, ce sont des quartiers de Toronto.</p>
-      <p><a href="https://www.toronto.ca/city-government/data-research-maps/neighbourhoods-communities/neighbourhood-profiles/about-toronto-neighbourhoods/" target="_blank" rel="noopener" data-fr="À propos des quartiers de Toronto" data-en="About Toronto neighbourhoods">À propos des quartiers de Toronto</a></p>
-    </div>
-  </section>
-
-  <!-- SECTION 3 — Interactive map -->
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title" data-fr="La carte des quartiers de Toronto" data-en="Toronto Neighbourhood Map">La carte des quartiers de Toronto</h2>
-      <p class="section-intro" data-fr="Clique sur un marqueur pour découvrir le caractère de chaque quartier. Filtre par secteur." data-en="Click a marker to discover the character of each neighbourhood. Filter by area.">Clique sur un marqueur pour découvrir le caractère de chaque quartier. Filtre par secteur.</p>
-
-      <div class="hood-filters">
-        <button class="hood-filter active" data-filter="all" data-fr="Tous" data-en="All">Tous</button>
-        <button class="hood-filter" data-filter="downtown" data-fr="Downtown" data-en="Downtown">Downtown</button>
-        <button class="hood-filter" data-filter="northyork" data-fr="North York" data-en="North York">North York</button>
-        <button class="hood-filter" data-filter="scarborough" data-fr="Scarborough" data-en="Scarborough">Scarborough</button>
-        <button class="hood-filter" data-filter="etobicoke" data-fr="Etobicoke" data-en="Etobicoke">Etobicoke</button>
-        <button class="hood-filter" data-filter="eastyork" data-fr="East York" data-en="East York">East York</button>
-        <button class="hood-filter" data-filter="york" data-fr="York" data-en="York">York</button>
-      </div>
-
-      <div id="hood-map" role="application" aria-label="Carte des quartiers de Toronto / Toronto neighbourhood map"></div>
-
-      <div class="district-legend">
-        <span><i style="background:#e8f4f8"></i>Downtown / Old Toronto</span>
-        <span><i style="background:#e8f8e8"></i>North York</span>
-        <span><i style="background:#fff3e8"></i>Scarborough</span>
-        <span><i style="background:#f3e8f8"></i>Etobicoke</span>
-        <span><i style="background:#f8f8e8"></i>East York</span>
-        <span><i style="background:#f8e8e8"></i>York</span>
-      </div>
-
-      <p class="disclaimer" data-fr="⚠️ Les frontières des quartiers peuvent varier selon les sources, et le regroupement par secteur est approximatif. Certains quartiers sont des désignations culturelles non officielles. Source : <a href='https://open.toronto.ca/dataset/neighbourhoods/' target='_blank' rel='noopener'>Ville de Toronto — Données ouvertes / City of Toronto Open Data</a>" data-en="⚠️ Neighbourhood boundaries may vary by source, and the grouping by district is approximate. Some neighbourhoods are unofficial cultural designations. Source: <a href='https://open.toronto.ca/dataset/neighbourhoods/' target='_blank' rel='noopener'>Ville de Toronto — Données ouvertes / City of Toronto Open Data</a>">⚠️ Les frontières des quartiers peuvent varier selon les sources, et le regroupement par secteur est approximatif. Certains quartiers sont des désignations culturelles non officielles. Source : <a href='https://open.toronto.ca/dataset/neighbourhoods/' target='_blank' rel='noopener'>Ville de Toronto — Données ouvertes / City of Toronto Open Data</a></p>
-    </div>
-  </section>
-
-  <!-- SECTION 4 — Choosing a neighbourhood -->
-  <section class="section gray-bg">
-    <div class="container prose">
-      <h2 data-fr="Comment choisir son quartier" data-en="How to choose your neighbourhood">Comment choisir son quartier</h2>
-
-      <h3 data-fr="👨‍👩‍👧 Famille avec enfants" data-en="👨‍👩‍👧 Families with children">👨‍👩‍👧 Famille avec enfants</h3>
-      <ul>
-        <li data-fr="Cherche d'abord l'école française la plus proche." data-en="First look for the nearest French school.">Cherche d'abord l'école française la plus proche.</li>
-        <li data-fr="Conseil scolaire <a href='https://www.viamonde.ca' target='_blank' rel='noopener'>Viamonde</a> (laïc) et conseil catholique <a href='https://www.monavenir.ca' target='_blank' rel='noopener'>MonAvenir</a>." data-en="<a href='https://www.viamonde.ca' target='_blank' rel='noopener'>Viamonde</a> (secular) and <a href='https://www.monavenir.ca' target='_blank' rel='noopener'>MonAvenir</a> (Catholic) school boards.">Conseil scolaire <a href='https://www.viamonde.ca' target='_blank' rel='noopener'>Viamonde</a> (laïc) et conseil catholique <a href='https://www.monavenir.ca' target='_blank' rel='noopener'>MonAvenir</a>.</li>
-        <li data-fr="Les secteurs avec écoles françaises sont souvent : North York, Etobicoke, East York." data-en="Areas with French schools are often: North York, Etobicoke, East York.">Les secteurs avec écoles françaises sont souvent : North York, Etobicoke, East York.</li>
-      </ul>
-
-      <h3 data-fr="💰 Budget limité" data-en="💰 Limited budget">💰 Budget limité</h3>
-      <ul>
-        <li data-fr="Scarborough, North York (nord) et Etobicoke (nord) ont des loyers moins chers." data-en="Scarborough, north North York and north Etobicoke have cheaper rents.">Scarborough, North York (nord) et Etobicoke (nord) ont des loyers moins chers.</li>
-        <li data-fr="Plus loin du centre-ville = plus abordable. Vérifie la connexion TTC." data-en="Farther from downtown = more affordable. Check the TTC connection.">Plus loin du centre-ville = plus abordable. Vérifie la connexion TTC.</li>
-        <li data-fr="Compare les loyers sur notre page <a href='/budget'>Budget</a> et <a href='/housing'>Logement</a>." data-en="Compare rents on our <a href='/budget'>Budget</a> and <a href='/housing'>Housing</a> pages.">Compare les loyers sur notre page <a href='/budget'>Budget</a> et <a href='/housing'>Logement</a>.</li>
-      </ul>
-
-      <h3 data-fr="🤝 Accès aux services francophones" data-en="🤝 Access to French services">🤝 Accès aux services francophones</h3>
-      <ul>
-        <li data-fr="Le centre-ville et North York comptent le plus d'organismes francophones." data-en="Downtown and North York have the most francophone organizations.">Le centre-ville et North York comptent le plus d'organismes francophones.</li>
-        <li data-fr="Vois tous les organismes dans l'<a href='/directory'>annuaire francophone</a>." data-en="See all the organizations in the <a href='/directory'>francophone directory</a>.">Vois tous les organismes dans l'<a href='/directory'>annuaire francophone</a>.</li>
-      </ul>
-
-      <h3 data-fr="🚇 Accès au transport" data-en="🚇 Transit access">🚇 Accès au transport</h3>
-      <ul>
-        <li data-fr="Près d'une station de métro = beaucoup plus pratique au quotidien." data-en="Near a subway station = much more convenient day to day.">Près d'une station de métro = beaucoup plus pratique au quotidien.</li>
-        <li data-fr="Consulte le <a href='https://www.ttc.ca/routes-and-schedules' target='_blank' rel='noopener'>réseau TTC</a>." data-en="Check the <a href='https://www.ttc.ca/routes-and-schedules' target='_blank' rel='noopener'>TTC network</a>.">Consulte le <a href='https://www.ttc.ca/routes-and-schedules' target='_blank' rel='noopener'>réseau TTC</a>.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- SECTION 5 — Official resources -->
-  <section class="section">
-    <div class="container prose">
-      <h2 data-fr="Ressources officielles" data-en="Official resources">Ressources officielles</h2>
-      <ul class="dir-list">
-        <li><a href="https://www.toronto.ca/city-government/data-research-maps/neighbourhoods-communities/neighbourhood-profiles/" target="_blank" rel="noopener">Ville de Toronto — Profils de quartiers</a></li>
-        <li><a href="https://www.toronto.ca/city-government/data-research-maps/neighbourhoods-communities/neighbourhood-profiles/about-toronto-neighbourhoods/" target="_blank" rel="noopener" data-fr="À propos des quartiers de Toronto" data-en="About Toronto neighbourhoods">À propos des quartiers de Toronto</a></li>
-        <li><a href="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm?Lang=F" target="_blank" rel="noopener" data-fr="Données démographiques — Statistique Canada" data-en="Demographic data — Statistics Canada">Données démographiques — Statistique Canada</a></li>
-        <li><a href="https://www.ttc.ca/routes-and-schedules" target="_blank" rel="noopener" data-fr="Réseau TTC" data-en="TTC network">Réseau TTC</a></li>
-      </ul>
-      <p class="disclaimer" data-fr="⚠️ Cette liste n'est pas exhaustive. D'autres options existent — nous vous encourageons à faire vos propres recherches." data-en="⚠️ This list is not exhaustive. Other options exist — we encourage you to do your own research.">⚠️ Cette liste n'est pas exhaustive. D'autres options existent — nous vous encourageons à faire vos propres recherches.</p>
+      <h2 data-fr="Avant de choisir où habiter" data-en="Before choosing where to live">Avant de choisir où habiter</h2>
+      <p data-fr="Il n’y a pas de meilleur quartier. Il y a celui qui va avec ta vie. Trois choses à regarder :" data-en="There is no best neighbourhood. There is the one that fits your life. Three things to check:">Il n’y a pas de meilleur quartier. Il y a celui qui va avec ta vie. Trois choses à regarder :</p>
+      <h3 data-fr="Le trajet" data-en="The commute">Le trajet</h3>
+      <p data-fr="Calcule le trajet réel, à l'heure où tu le feras : maison, travail, école. <a href='https://www.ttc.ca/trip-planner' target='_blank' rel='noopener'>Planificateur de la TTC</a>." data-en="Work out the real trip, at the time you will make it: home, work, school. <a href='https://www.ttc.ca/trip-planner' target='_blank' rel='noopener'>TTC trip planner</a>.">Calcule le trajet réel, à l'heure où tu le feras : maison, travail, école. <a href='https://www.ttc.ca/trip-planner' target='_blank' rel='noopener'>Planificateur de la TTC</a>.</p>
+      <h3 data-fr="L’école et la garderie" data-en="School and child care">L’école et la garderie</h3>
+      <p data-fr="Regarde d'abord si ton adresse est dans la zone de l'école que tu veux, et si le transport scolaire passe. Voir <a href='/garderies'>Garderies et écoles</a>." data-en="First check whether your address is in the zone of the school you want, and whether a school bus runs there. See <a href='/garderies'>Child care and schools</a>.">Regarde d'abord si ton adresse est dans la zone de l'école que tu veux, et si le transport scolaire passe. Voir <a href='/garderies'>Garderies et écoles</a>.</p>
+      <h3 data-fr="Le loyer" data-en="The rent">Le loyer</h3>
+      <p data-fr="Compare des annonces récentes du même type de logement. Voir <a href='/housing'>Logement</a> et <a href='/budget'>Budget</a>." data-en="Compare recent listings for the same type of home. See <a href='/housing'>Housing</a> and <a href='/budget'>Budget</a>.">Compare des annonces récentes du même type de logement. Voir <a href='/housing'>Logement</a> et <a href='/budget'>Budget</a>.</p>
+      <p><a href="https://www.toronto.ca/city-government/data-research-maps/neighbourhoods-communities/neighbourhood-profiles/" target="_blank" rel="noopener" data-fr="Profils officiels des quartiers, Ville de Toronto" data-en="Official neighbourhood profiles, City of Toronto">Profils officiels des quartiers, Ville de Toronto</a></p>
     </div>
   </section>
 
   <div id="site-footer"></div>
 
-  <!-- Leaflet JS must load before main.js so initHoodMap() can use L -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="/js/main.js"></script>
+  <script src="/js/carte.js"></script>
 </body>
 </html>

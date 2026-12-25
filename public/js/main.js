@@ -24,74 +24,38 @@
     { href: '/', fr: 'Accueil', en: 'Home' },
     { href: '/guide', fr: 'Guide', en: 'Guide' },
     { href: '/directory', fr: 'Annuaire', en: 'Directory' },
-    { href: '/map', fr: 'Carte', en: 'Map' },
+    { href: '/map', fr: 'Carte', en: 'Map', menu: false },
     { href: '/toronto', fr: 'Quartiers', en: 'Neighbourhoods' },
+    { href: '/garderies', fr: 'Garderies', en: 'Child care' },
     { href: '/budget', fr: 'Budget', en: 'Budget' },
     { href: '/money', fr: 'Économies', en: 'Savings' },
     { href: '/housing', fr: 'Logement', en: 'Housing' },
     { href: '/work', fr: 'Travail', en: 'Work' },
     { href: '/health', fr: 'Santé', en: 'Health' },
     { href: '/events', fr: 'Événements', en: 'Events' },
-    { href: '/about', fr: 'À propos', en: 'About' }
+    { href: '/about', fr: 'À propos', en: 'About', menu: false }
   ];
 
   /* ---------- Francophone organizations (shared by directory + map) ---------- */
+  // Addresses checked on December 24, 2026. Pins are approximate: the popup links to directions by name and address.
   var ORGS = [
-    {
-      name: 'Centre francophone du Grand Toronto',
-      cats: ['settlement', 'health', 'employment'],
-      catFr: 'Accueil & installation', catEn: 'Settlement',
-      address: '555 Richmond St W, Toronto',
-      phone: '416-922-2672',
-      website: 'centrefranco.org',
-      lat: 43.6479, lng: -79.4007,
-      descFr: "Le point de départ pour beaucoup de francophones : accueil des nouveaux arrivants, aide à l'installation, emploi, et une clinique de santé en français.",
-      descEn: 'The starting point for many francophones: newcomer reception, settlement help, employment, and a health clinic in French.'
-    },
-    {
-      name: 'La Passerelle-I.D.É.',
-      cats: ['settlement', 'employment'],
-      catFr: 'Accueil & installation', catEn: 'Settlement',
-      address: 'Toronto, ON',
-      phone: '416-934-0588',
-      website: 'passerelle-ide.com',
-      lat: 43.6512, lng: -79.3790,
-      descFr: "Intégration et développement économique : accompagnement à l'emploi, entrepreneuriat, services aux familles et aux jeunes.",
-      descEn: 'Integration and economic development: employment support, entrepreneurship, services for families and youth.'
-    },
-    {
-      name: 'Collège Boréal',
-      cats: ['education', 'employment', 'settlement'],
-      catFr: 'Éducation & formation', catEn: 'Education',
-      address: '1 Yonge St, Toronto',
-      phone: '416-289-5130',
-      website: 'collegeboreal.ca',
-      lat: 43.6419, lng: -79.3757,
-      descFr: "Collège de langue française : formations, cours d'anglais (LINC), aide à la recherche d'emploi et services d'établissement.",
-      descEn: 'French-language college: training, English classes (LINC), job-search help and settlement services.'
-    },
-    {
-      name: 'TFO',
-      cats: ['culture', 'education'],
-      catFr: 'Culture & médias', catEn: 'Culture',
-      address: '21 College St, Toronto',
-      phone: '416-968-0650',
-      website: 'tfo.org',
-      lat: 43.6606, lng: -79.3849,
-      descFr: "La chaîne éducative et culturelle de langue française de l'Ontario : contenus jeunesse, documentaires et ressources.",
-      descEn: "Ontario's French-language educational and cultural broadcaster: kids' content, documentaries and resources."
-    },
-    {
-      name: 'ACFO Toronto',
-      cats: ['settlement', 'culture'],
-      catFr: 'Accueil & installation', catEn: 'Settlement',
-      address: 'Toronto, ON',
-      phone: '416-538-1500',
-      website: 'acfotoronto.ca',
-      lat: 43.6555, lng: -79.3830,
-      descFr: "L'Association des communautés franco-ontariennes du grand Toronto : défense des droits, vie communautaire et orientation.",
-      descEn: 'The association of Franco-Ontarian communities of Greater Toronto: rights advocacy, community life and referrals.'
-    }
+    {"name": "Centre francophone du Grand Toronto", "cats": ["settlement", "health", "employment"], "catFr": "Accueil & installation", "catEn": "Settlement", "address": "555 Richmond St W, bureau 300", "phone": "416-922-2672", "website": "centrefranco.org", "lat": 43.647, "lng": -79.402, "descFr": "Accueil des nouveaux arrivants, emploi, santé et aide juridique en français.", "descEn": "Newcomer services, employment, health and legal help in French."},
+    {"name": "Centre ON y va", "cats": ["family"], "catFr": "Familles", "catEn": "Families", "address": "20 Lower Spadina Ave", "phone": "", "website": "centresonyva.com", "lat": 43.6385, "lng": -79.3925, "descFr": "Jeux et activités gratuites pour les 0 à 6 ans avec un parent. Lundi au jeudi, 8 h 30 à 16 h 30.", "descEn": "Free play and activities for ages 0 to 6 with a parent. Monday to Thursday, 8:30 a.m. to 4:30 p.m."},
+    {"name": "Société économique de l'Ontario", "cats": ["employment"], "catFr": "Emploi", "catEn": "Employment", "address": "273 Richmond St W, bureau 100", "phone": "416-596-0220", "website": "seo-ont.ca", "lat": 43.6487, "lng": -79.3905, "descFr": "Emploi, entrepreneuriat et intégration économique.", "descEn": "Employment, entrepreneurship and economic integration."},
+    {"name": "ACCES Employment", "cats": ["employment"], "catFr": "Emploi", "catEn": "Employment", "address": "489 College St", "phone": "416-921-1800", "website": "accesemployment.ca", "lat": 43.6563, "lng": -79.4095, "descFr": "Services d'emploi, dont certains en français.", "descEn": "Employment services, some of them in French."},
+    {"name": "Alliance Française de Toronto", "cats": ["culture", "education"], "catFr": "Culture", "catEn": "Culture", "address": "24 Spadina Rd", "phone": "416-922-2014", "website": "alliance-francaise.ca", "lat": 43.6687, "lng": -79.4045, "descFr": "Films, concerts, conférences et cours de français.", "descEn": "Films, concerts, talks and French classes."},
+    {"name": "CHOQ FM 105.1", "cats": ["culture"], "catFr": "Culture & médias", "catEn": "Culture", "address": "330 Lansdowne Ave", "phone": "416-599-2666", "website": "choqfm.ca", "lat": 43.65, "lng": -79.44, "descFr": "La radio communautaire francophone de Toronto.", "descEn": "Toronto's francophone community radio."},
+    {"name": "TFO", "cats": ["culture", "education"], "catFr": "Culture & médias", "catEn": "Culture", "address": "21 College St", "phone": "416-968-0650", "website": "tfo.org", "lat": 43.6612, "lng": -79.385, "descFr": "Le média éducatif et culturel de langue française de l'Ontario.", "descEn": "Ontario's French-language educational and cultural media."},
+    {"name": "Collège Boréal", "cats": ["education", "employment", "settlement"], "catFr": "Éducation", "catEn": "Education", "address": "Distillery District", "phone": "416-289-5130", "website": "collegeboreal.ca", "lat": 43.6503, "lng": -79.3585, "descFr": "Collège de langue française : programmes, emploi et établissement.", "descEn": "French-language college: programs, employment and settlement."},
+    {"name": "Écoles secondaires, 330 Lansdowne", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "330 Lansdowne Ave", "phone": "", "website": "", "lat": 43.6506, "lng": -79.4393, "descFr": "Deux écoles secondaires de langue française sous le même toit.", "descEn": "Two French-language high schools under the same roof."},
+    {"name": "École secondaire Étienne-Brûlé", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Banbury Rd", "phone": "", "website": "csviamonde.ca", "lat": 43.752, "lng": -79.369, "descFr": "École secondaire de langue française.", "descEn": "French-language high school."},
+    {"name": "École secondaire Monseigneur-de-Charbonnel", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Près de la station Finch", "phone": "", "website": "cscmonavenir.ca", "lat": 43.786, "lng": -79.423, "descFr": "École secondaire catholique de langue française.", "descEn": "French-language Catholic high school."},
+    {"name": "École secondaire Michelle-O'Bonsawin", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Mountjoy Ave", "phone": "", "website": "csviamonde.ca", "lat": 43.6795, "lng": -79.3275, "descFr": "École secondaire de langue française.", "descEn": "French-language high school."},
+    {"name": "École secondaire Père-Philippe-Lamarche", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Eglinton Ave E", "phone": "", "website": "cscmonavenir.ca", "lat": 43.7405, "lng": -79.233, "descFr": "École secondaire catholique de langue française. Baccalauréat International.", "descEn": "French-language Catholic high school. International Baccalaureate."},
+    {"name": "École élémentaire Micheline-Saint-Cyr", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Près de Long Branch", "phone": "", "website": "csviamonde.ca", "lat": 43.5985, "lng": -79.543, "descFr": "École élémentaire de langue française.", "descEn": "French-language elementary school."},
+    {"name": "École Sainte-Marguerite-d'Youville", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Royal York Rd", "phone": "", "website": "cscmonavenir.ca", "lat": 43.6365, "lng": -79.508, "descFr": "École élémentaire catholique de langue française.", "descEn": "French-language Catholic elementary school."},
+    {"name": "Bibliothèque Northern District", "cats": ["library"], "catFr": "Bibliothèque", "catEn": "Library", "address": "Près de Yonge et Eglinton", "phone": "", "website": "torontopubliclibrary.ca", "lat": 43.7085, "lng": -79.3995, "descFr": "Grande collection en français, pour tous les âges.", "descEn": "Large French collection, for all ages."},
+    {"name": "Bibliothèque North York Central", "cats": ["library"], "catFr": "Bibliothèque", "catEn": "Library", "address": "Station North York Centre", "phone": "", "website": "torontopubliclibrary.ca", "lat": 43.7681, "lng": -79.4127, "descFr": "Beaucoup de livres en français.", "descEn": "Many books in French."}
   ];
 
   /* ---------- Language ---------- */
@@ -142,7 +106,8 @@
     var host = document.getElementById('site-header');
     if (!host) return;
     var active = currentPath();
-    var links = NAV.map(function (item) {
+    // Items with menu: false stay in the mobile menu and the footer; the desktop bar keeps room for the topics.
+    var links = NAV.filter(function (item) { return item.menu !== false; }).map(function (item) {
       var a = item.href === active ? ' active' : '';
       return '<li><a href="' + item.href + '" class="' + a + '" data-fr="' + item.fr + '" data-en="' + item.en + '">' + item.fr + '</a></li>';
     }).join('');
@@ -157,6 +122,7 @@
         '<a href="/" class="brand"><span class="brand-le">leGuide</span><span class="brand-to">TO</span></a>' +
         '<ul class="nav-links">' + links + '</ul>' +
         '<div class="nav-right">' +
+          '<a class="head-insta" href="https://www.instagram.com/leguideto/" target="_blank" rel="noopener" aria-label="Instagram @leguideto"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>' +
           '<button class="lang-toggle" type="button">EN</button>' +
           '<button class="menu-btn" type="button" aria-label="Menu">☰</button>' +
         '</div>' +
@@ -172,8 +138,8 @@
         return '<a href="' + i.href + '" data-fr="' + i.fr + '" data-en="' + i.en + '">' + i.fr + '</a>';
       }).join('');
     };
-    var explore = NAV.slice(1, 6);
-    var more = NAV.slice(6);
+    var explore = NAV.slice(1, 7);
+    var more = NAV.slice(7);
 
     host.className = 'site-footer';
     host.innerHTML =
@@ -185,7 +151,7 @@
       '<div class="footer-inner"><div class="container">' +
         '<div class="footer-grid">' +
           '<div>' +
-            '<div class="footer-brand"><span class="brand-le">leGuide</span><span class="brand-to">TO</span></div><div class="footer-social"><a href="https://www.instagram.com/leguideto/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</a></div>' +
+            '<div class="footer-brand"><span class="brand-le">leGuide</span><span class="brand-to">TO</span></div><div class="footer-social"><a href="https://www.instagram.com/leguideto/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> @leguideto</a></div>' +
             '<p data-fr="Le guide pratique des francophones qui s\'installent dans le Grand Toronto. Économisez du temps, de l\'argent et du stress." data-en="The practical guide for French-speakers settling in the Greater Toronto Area. Save time, money and stress.">Le guide pratique des francophones qui s\'installent dans le Grand Toronto.</p>' +
           '</div>' +
           '<div><h4 data-fr="Explorer" data-en="Explore">Explorer</h4>' + col(explore) + '</div>' +
@@ -196,7 +162,7 @@
         '</div>' +
         '<div class="footer-bottom">' +
           '<span>© 2026 leGuideTO</span>' +
-          '<span data-fr="© leGuideTO.ca — Tous droits réservés" data-en="© leGuideTO.ca — All rights reserved">© leGuideTO.ca — All rights reserved</span>' +
+          '<span data-fr="© leGuideTO.ca — Tous droits réservés" data-en="© leGuideTO.ca — All rights reserved">© leGuideTO.ca — Tous droits réservés</span>' +
         '</div>' +
       '</div></div>';
   }
@@ -231,7 +197,7 @@
           }
           return;
         }
-        var formData = new FormData(); formData.append("EMAIL", email); formData.append("FNAME", first); formData.append("b_5bf69d758332e602c49d7fe89_e91929c925", ""); fetch("https://leguideto.us1.list-manage.com/subscribe/post?u=5bf69d758332e602c49d7fe89&id=e91929c925&f_id=004676e0f0", { method: "POST", mode: "no-cors", body: formData }).then(function(){ form.reset(); if(status){ status.style.color = "#2a9d4a"; status.textContent = lang === "fr" ? "Merci " + first + " ! Tu es bien inscrit·e. ✅" : "Thanks " + first + "! You are subscribed. ✅"; } }).catch(function(){ form.reset(); if(status){ status.style.color = "#2a9d4a"; status.textContent = lang === "fr" ? "Merci " + first + " ! Tu es bien inscrit·e. ✅" : "Thanks " + first + "! You are subscribed. ✅"; } });
+        var formData = new FormData(); formData.append("EMAIL", email); formData.append("FNAME", first); formData.append("b_5bf69d758332e602c49d7fe89_e91929c925", ""); fetch("https://leguideto.us1.list-manage.com/subscribe/post?u=5bf69d758332e602c49d7fe89&id=e91929c925&f_id=004676e0f0", { method: "POST", mode: "no-cors", body: formData }).then(function(){ form.reset(); if(status){ status.style.color = "#2a9d4a"; status.textContent = lang === "fr" ? "Merci " + first + " ! Tu es bien inscrit·e. ✅" : "Thanks " + first + "! You are subscribed. ✅"; } }).catch(function(){ if(status){ status.style.color = "var(--red)"; status.textContent = lang === "fr" ? "L'inscription n'a pas fonctionné. Vérifie ta connexion et réessaie." : "Sign-up did not work. Check your connection and try again."; } });
       });
     });
   }
@@ -362,6 +328,7 @@
     // expose so the language toggle can refresh popups
     window.__lgMarkers = markers;
     window.__lgMap = map;
+    map.fitBounds(L.latLngBounds(ORGS.map(function (o) { return [o.lat, o.lng]; })), { padding: [30, 30] });
 
     // filter buttons
     document.querySelectorAll('.map-filter').forEach(function (btn) {
@@ -391,8 +358,9 @@
         '<h4>' + o.name + '</h4>' +
         '<p>' + desc + '</p>' +
         '<p>📍 ' + o.address + '</p>' +
-        '<p>📞 ' + phoneLbl + ' : ' + o.phone + '</p>' +
-        '<p><a href="https://' + o.website + '" target="_blank" rel="noopener">' + o.website + ' ↗</a></p>' +
+        (o.phone ? '<p>📞 ' + phoneLbl + ' : <a href="tel:+1' + o.phone.replace(/-/g, '') + '">' + o.phone + '</a></p>' : '') +
+        '<p><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.name + ', ' + o.address + ', Toronto') + '" target="_blank" rel="noopener">' + (lang === 'fr' ? 'Itinéraire' : 'Directions') + '</a></p>' +
+        (o.website ? '<p><a href="https://' + o.website + '" target="_blank" rel="noopener">' + o.website + '</a></p>' : '') +
       '</div>'
     );
   }
@@ -602,18 +570,12 @@
   }
 
   /* ---------- Cost-of-living calculator (budget page) ---------- */
-  var RENT = {
-    downtown:    { room: 1200, basement: 1800, br1: 2246, br2: 2939, br3: 3700, br4: 4400 },
-    northyork:   { room: 900,  basement: 1400, br1: 1900, br2: 2500, br3: 3100, br4: 3700 },
-    scarborough: { room: 800,  basement: 1200, br1: 1700, br2: 2200, br3: 2700, br4: 3200 },
-    etobicoke:   { room: 850,  basement: 1300, br1: 1800, br2: 2400, br3: 2950, br4: 3500 },
-    eastyork:    { room: 850,  basement: 1350, br1: 1850, br2: 2450, br3: 3000, br4: 3600 },
-    york:        { room: 800,  basement: 1250, br1: 1750, br2: 2300, br3: 2850, br4: 3400 }
-  };
+  // TRREB, Q3 2026, condo apartments in the GTA. No official average exists for rooms or basements.
+  var RENT = { br1: 2341, br2: 3069 };
   var GROCERY = { budget: 400, mid: 722, premium: 1000 };
   var GROC_FACTOR = { p1: 0.7, p2: 1.0, f3: 1.3, f4: 1.6 };
   var TRANSPORT = { ttc: 155, car: 800, both: 955 };
-  var HYDRO = 145, PHONE = 55, INTERNET = 60, CHILDCARE = 440;
+  var HYDRO = 145, PHONE = 55, INTERNET = 60, CHILDCARE = 460;
 
   function initCostCalculator() {
     var form = document.getElementById('calc-form');
@@ -640,7 +602,9 @@
     }
 
     function recalc() {
-      var rent = (RENT[el('calc-hood').value] && RENT[el('calc-hood').value][el('calc-housing').value]) || 0;
+      var rent = toggleCustom('calc-housing', 'calc-housing-custom')
+        ? num(el('calc-housing-custom').value)
+        : (RENT[el('calc-housing').value] || 0);
 
       // Groceries — custom value used as-is; presets scale with household size.
       var groceries;
@@ -686,147 +650,14 @@
     recalc();
   }
 
-  /* ---------- Toronto neighbourhood map (toronto page) ---------- */
-  // Official City of Toronto neighbourhood boundaries (Open Data, 158 areas), served
-  // same-origin to avoid CORS. Source dataset: open.toronto.ca/dataset/neighbourhoods/
-  var GEO_URL = '/data/toronto-neighbourhoods.geojson';
-
-  var DISTRICTS = {
-    downtown:    { fr: 'Downtown / Old Toronto', en: 'Downtown / Old Toronto', color: '#e8f4f8' },
-    northyork:   { fr: 'North York',  en: 'North York',  color: '#e8f8e8' },
-    scarborough: { fr: 'Scarborough', en: 'Scarborough', color: '#fff3e8' },
-    etobicoke:   { fr: 'Etobicoke',   en: 'Etobicoke',   color: '#f3e8f8' },
-    eastyork:    { fr: 'East York',   en: 'East York',   color: '#f8f8e8' },
-    york:        { fr: 'York',        en: 'York',        color: '#f8e8e8' }
-  };
-
-  // Approximate each neighbourhood to a former municipality from its centroid.
-  // (Boundaries are irregular — this is a best-effort geographic grouping.)
-  function districtFor(lat, lng) {
-    if (lng >= -79.29) return 'scarborough';      // east of Victoria Park Ave
-    if (lng <= -79.49) return 'etobicoke';        // west of the Humber River
-    if (lat >= 43.715) return 'northyork';        // northern central band
-    if (lng <= -79.45 && lat >= 43.66) return 'york';        // west-central (Weston, Mt Dennis)
-    if (lng >= -79.355 && lat >= 43.685) return 'eastyork';  // east of the Don, north of Danforth
-    return 'downtown';                            // central south core
-  }
-
-  function geoCentroid(geom) {
-    var pts = [];
-    (function collect(c) {
-      if (typeof c[0] === 'number') { pts.push(c); return; }
-      for (var i = 0; i < c.length; i++) collect(c[i]);
-    })(geom.coordinates);
-    var sx = 0, sy = 0;
-    for (var i = 0; i < pts.length; i++) { sx += pts[i][0]; sy += pts[i][1]; }
-    return { lng: sx / pts.length, lat: sy / pts.length };
-  }
-
-  function hoodName(props) {
-    var n = props.AREA_NAME || props.AREA_NA7 || props.Neighbourhood || props.name || props.NAME || '';
-    return String(n).replace(/\s*\(\d+\)\s*$/, '').trim();
-  }
-
-  function initHoodMap() {
-    var el = document.getElementById('hood-map');
-    if (!el || typeof L === 'undefined') return;
-
-    var map = L.map('hood-map', { scrollWheelZoom: false }).setView([43.6532, -79.3832], 11);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(map);
-    setTimeout(function () { map.invalidateSize(); }, 200);
-
-    function showError() {
-      var lang = getLang();
-      var box = document.createElement('div');
-      box.className = 'map-error';
-      box.innerHTML =
-        '<h4>' + (lang === 'fr' ? '🗺️ Carte indisponible' : '🗺️ Map unavailable') + '</h4>' +
-        '<p>' + (lang === 'fr'
-          ? "Impossible de charger les frontières des quartiers pour le moment. Consulte les données officielles : "
-          : 'Could not load the neighbourhood boundaries right now. See the official data: ') +
-        '<a href="https://open.toronto.ca/dataset/neighbourhoods/" target="_blank" rel="noopener">Toronto Open Data</a></p>';
-      el.parentNode.replaceChild(box, el);
-    }
-
-    fetch(GEO_URL)
-      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (data) { renderGeo(map, data); })
-      .catch(function () { showError(); });
-  }
-
-  function renderGeo(map, data) {
-    var lang = getLang();
-    var layersByDistrict = { downtown: [], northyork: [], scarborough: [], etobicoke: [], eastyork: [], york: [] };
-
-    function styleFor(district, faded) {
-      return {
-        fillColor: DISTRICTS[district].color,
-        fillOpacity: faded ? 0.06 : 0.6,
-        color: faded ? '#cfcfcf' : '#7a7a7a',
-        weight: faded ? 0.5 : 1,
-        opacity: faded ? 0.3 : 1
-      };
-    }
-
-    var geo = L.geoJSON(data, {
-      style: function (f) { return styleFor(f.__district, false); },
-      onEachFeature: function (feature, layer) {
-        var name = hoodName(feature.properties || {});
-        var c = geoCentroid(feature.geometry);
-        var district = districtFor(c.lat, c.lng);
-        feature.__district = district;
-        layer.__district = district;
-        layer.__faded = false;
-        layer.setStyle(styleFor(district, false));
-
-        var dLabel = (lang === 'fr' ? DISTRICTS[district].fr : DISTRICTS[district].en);
-        if (name) {
-          layer.bindTooltip(name, { permanent: true, direction: 'center', className: 'hood-label', opacity: 1 });
-        }
-        layer.bindPopup(
-          '<div class="hood-popup">' +
-            '<span class="zone">' + dLabel + '</span>' +
-            '<h4>' + (name || '—') + '</h4>' +
-            '<p>' + (lang === 'fr' ? 'Secteur : ' : 'District: ') + dLabel + '</p>' +
-          '</div>'
-        );
-
-        // Hover: darker border + raise the name label; reset respects the active filter.
-        layer.on('mouseover', function (e) {
-          var l = e.target;
-          if (l.__faded) return;
-          l.setStyle({ weight: 2.5, color: '#333', fillOpacity: 0.75 });
-          if (l.bringToFront) l.bringToFront();
-          if (l.getTooltip()) l.openTooltip();
-        });
-        layer.on('mouseout', function (e) {
-          var l = e.target;
-          l.setStyle(styleFor(l.__district, l.__faded));
-        });
-
-        layersByDistrict[district].push(layer);
-      }
-    }).addTo(map);
-
-    try { map.fitBounds(geo.getBounds(), { padding: [10, 10] }); } catch (e) {}
-
-    document.querySelectorAll('.hood-filter').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var d = btn.getAttribute('data-filter');
-        document.querySelectorAll('.hood-filter').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        geo.eachLayer(function (layer) {
-          var match = d === 'all' || layer.__district === d;
-          layer.__faded = !match;
-          layer.setStyle(styleFor(layer.__district, !match));
-          if (layer.getTooltip()) {
-            if (match) layer.openTooltip(); else layer.closeTooltip();
-          }
-        });
-      });
+  /* ---------- Dates: hide what is over ---------- */
+  // Any element with data-fin="YYYY-MM-DD" disappears the day after that date.
+  function initDates() {
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+    var jour = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+    document.querySelectorAll('[data-fin]').forEach(function (e) { if (e.getAttribute('data-fin') < jour) e.classList.add('hidden'); });
+    document.querySelectorAll('.dates > li').forEach(function (li) {
+      if (li.querySelector('.jours') && !li.querySelector('.jours > span:not(.hidden)')) li.classList.add('hidden');
     });
   }
 
@@ -900,13 +731,12 @@
     initBudget();
     initGuideChecklist();
     initCostCalculator();
-    initHoodMap();
+    initDates();
   });
 
   function afterLangChange() {
     refreshMapPopups();
     if (document.getElementById('budget-sliders')) recalcBudget();
     if (typeof window.__lgGuideRefresh === 'function') window.__lgGuideRefresh();
-    if (typeof window.__lgHoodRefresh === 'function') window.__lgHoodRefresh();
   }
 })();
