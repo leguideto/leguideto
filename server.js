@@ -46,6 +46,11 @@ Object.entries(ROUTES).forEach(([route, file]) => {
   });
 });
 
+// Short addresses, easy to say in a video: they open the free parking map.
+['/gratuit', '/parking', '/parking-gratuit'].forEach((court) => {
+  app.get(court, (req, res) => res.redirect(302, '/stationnement#gratuit'));
+});
+
 // Contact form endpoint — logs the message and returns a friendly response.
 app.post('/contact', (req, res) => {
   const { name, email, message } = req.body || {};

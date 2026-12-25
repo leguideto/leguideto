@@ -177,8 +177,14 @@ img { max-width: 100%; }
 .mobile-menu a.active { color: var(--red); }
 
 @media (min-width: 1160px) {
-  .nav-links { display: flex; }
+  .nav { max-width: 1300px; }
+  .nav-links { display: flex; gap: 11px; }
+  .nav-links a { font-size: 13.75px; }
   .menu-btn { display: none; }
+}
+@media (min-width: 1290px) {
+  .nav-links { gap: 17px; }
+  .nav-links a { font-size: 14.5px; }
 }
 
 /* ---------- Photo banners & article images ---------- */
