@@ -515,6 +515,11 @@ td { font-size: 0.98rem; }
   display: grid; place-items: center; font-size: 1.6rem;
 }
 .app-card h3 { font-size: 1.2rem; }
+.sous-titre { font-size: 1.7rem; margin: 44px 0 8px; }
+.valeur { font: 600 1.35rem/1.25 'Fraunces', Georgia, serif; margin: 2px 0 10px; }
+.app-card .source { margin: 12px 0 0 !important; }
+.cartes-points p + p { margin-top: 8px; }
+.cartes-points + .petit { margin-top: 18px; }
 
 /* ---------- Events ---------- */
 .event-card .date {
