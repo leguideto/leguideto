@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>leGuideTO — Se garer à Toronto</title>
+  <meta name="description" data-fr="Le prix du stationnement à Toronto, rue par rue, et les règles à connaître." data-en="The price of parking in Toronto, street by street, and the rules to know." content="Le prix du stationnement à Toronto, rue par rue, et les règles à connaître." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/leaflet.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow" data-fr="En voiture" data-en="By car">En voiture</span>
+      <h1 data-fr="Se garer à Toronto" data-en="Parking in Toronto">Se garer à Toronto</h1>
+      <p data-fr="Le prix à l’heure, rue par rue, et les règles pour éviter une amende." data-en="The hourly price, street by street, and the rules to avoid a ticket.">Le prix à l’heure, rue par rue, et les règles pour éviter une amende.</p>
+    </div>
+  </section>
+
+  <section class="section carte-section">
+    <div class="container">
+      <div id="stationnement"></div>
+      <p class="petit" data-fr="Prix officiels : <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Code municipal de Toronto, chapitre 910</a> (règlement 253-2026). Mise en carte à partir du projet libre <a href='https://github.com/jincao1/parkfree-to' target='_blank' rel='noopener'>ParkFreeTO</a>. Stationnements Green P : relevé du 24 décembre 2026 sur <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>parking.greenp.com</a>. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto." data-en="Official prices: <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Toronto Municipal Code, Chapter 910</a> (By-law 253-2026). Mapped with the open-source project <a href='https://github.com/jincao1/parkfree-to' target='_blank' rel='noopener'>ParkFreeTO</a>. Green P lots: read on December 24, 2026 on <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>parking.greenp.com</a>. Contains information licensed under the Open Government Licence – Toronto.">Prix officiels : <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Code municipal de Toronto, chapitre 910</a> (règlement 253-2026). Mise en carte à partir du projet libre <a href='https://github.com/jincao1/parkfree-to' target='_blank' rel='noopener'>ParkFreeTO</a>. Stationnements Green P : relevé du 24 décembre 2026 sur <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>parking.greenp.com</a>. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto.</p>
+    </div>
+  </section>
+
+  <section class="section gray-bg">
+    <div class="container container-narrow prose">
+      <h2 style="margin-top:0" data-fr="Les règles à connaître" data-en="Rules to know">Les règles à connaître</h2>
+      <ul>
+  <li data-fr="<strong>Pas de panneau ?</strong> Tu peux rester 3 heures au maximum, le jour comme la nuit." data-en="<strong>No sign?</strong> You can stay up to 3 hours, day or night."><strong>Pas de panneau ?</strong> Tu peux rester 3 heures au maximum, le jour comme la nuit.</li>
+  <li data-fr="<strong>North York, l’hiver :</strong> du 1er décembre au 31 mars, il est interdit de se garer de 2 h à 6 h du matin dans certaines rues." data-en="<strong>North York in winter:</strong> from December 1 to March 31, parking is banned from 2 to 6 a.m. on some streets."><strong>North York, l’hiver :</strong> du 1er décembre au 31 mars, il est interdit de se garer de 2 h à 6 h du matin dans certaines rues.</li>
+  <li data-fr="<strong>Le panneau a toujours raison.</strong> Une rue payante peut être interdite à l’heure de pointe." data-en="<strong>The sign is always right.</strong> A paid street can be off limits at rush hour."><strong>Le panneau a toujours raison.</strong> Une rue payante peut être interdite à l’heure de pointe.</li>
+</ul>
+      <p class="source" data-fr="Source : <a href='https://www.toronto.ca/services-payments/streets-parking-transportation/applying-for-a-parking-permit/parking-by-laws-regulations/parking-regulations/' target='_blank' rel='noopener'>Ville de Toronto, règles de stationnement</a>, <a href='https://www.toronto.ca/legdocs/municode/1184_950.pdf' target='_blank' rel='noopener'>Code municipal, chapitre 950</a>." data-en="Source: <a href='https://www.toronto.ca/services-payments/streets-parking-transportation/applying-for-a-parking-permit/parking-by-laws-regulations/parking-regulations/' target='_blank' rel='noopener'>City of Toronto, parking regulations</a>, <a href='https://www.toronto.ca/legdocs/municode/1184_950.pdf' target='_blank' rel='noopener'>Municipal Code, Chapter 950</a>.">Source : <a href='https://www.toronto.ca/services-payments/streets-parking-transportation/applying-for-a-parking-permit/parking-by-laws-regulations/parking-regulations/' target='_blank' rel='noopener'>Ville de Toronto, règles de stationnement</a>, <a href='https://www.toronto.ca/legdocs/municode/1184_950.pdf' target='_blank' rel='noopener'>Code municipal, chapitre 950</a>.</p>
+
+      <h2 data-fr="Payer moins" data-en="Paying less">Payer moins</h2>
+      <ul>
+  <li data-fr="<strong>Marche un peu.</strong> Sur Bloor Ouest, l’heure coûte 7 $ entre St. George et Avenue Road, et 3,25 $ vers Lansdowne." data-en="<strong>Walk a little.</strong> On Bloor West, an hour costs $7 between St. George and Avenue Road, and $3.25 around Lansdowne."><strong>Marche un peu.</strong> Sur Bloor Ouest, l’heure coûte 7 $ entre St. George et Avenue Road, et 3,25 $ vers Lansdowne.</li>
+  <li data-fr="<strong>Laisse la voiture au subway.</strong> La plupart des stationnements de la TTC sont gratuits la fin de semaine et les jours fériés. On ne peut pas y rester la nuit, de 2 h à 5 h. La TTC annonce la fin de deux d’entre eux : Yorkdale dès le 31 décembre 2026 et Pioneer Village dès le 12 janvier 2027." data-en="<strong>Leave the car at the subway.</strong> Most TTC lots are free on weekends and statutory holidays. You cannot stay between 2 and 5 a.m. The TTC says two of them could close: Yorkdale as early as December 31, 2026, and Pioneer Village as early as January 12, 2027."><strong>Laisse la voiture au subway.</strong> La plupart des stationnements de la TTC sont gratuits la fin de semaine et les jours fériés. On ne peut pas y rester la nuit, de 2 h à 5 h. La TTC annonce la fin de deux d’entre eux : Yorkdale dès le 31 décembre 2026 et Pioneer Village dès le 12 janvier 2027.</li>
+  <li data-fr="<strong>Regarde les stationnements Green P.</strong> Beaucoup ont un prix maximum le soir et la fin de semaine." data-en="<strong>Check Green P lots.</strong> Many have a maximum price on evenings and weekends."><strong>Regarde les stationnements Green P.</strong> Beaucoup ont un prix maximum le soir et la fin de semaine.</li>
+  <li data-fr="<strong>Un visiteur pour la nuit ?</strong> La Ville vend un permis temporaire pour les rues à permis : 20,74 $ pour 24 heures, plus taxe, s’il reste de la place." data-en="<strong>A guest for the night?</strong> The City sells a temporary permit for permit streets: $20.74 for 24 hours, plus tax, if there is space."><strong>Un visiteur pour la nuit ?</strong> La Ville vend un permis temporaire pour les rues à permis : 20,74 $ pour 24 heures, plus taxe, s’il reste de la place.</li>
+</ul>
+      <p class="source" data-fr="Source : <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Code municipal, chapitre 910</a>, <a href='https://www.ttc.ca/riding-the-ttc/parking' target='_blank' rel='noopener'>TTC, stationnement</a>, <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>Green P</a>, <a href='https://secure.toronto.ca/wes/eTPP/welcome.do' target='_blank' rel='noopener'>Ville de Toronto, permis temporaire</a>." data-en="Source: <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Municipal Code, Chapter 910</a>, <a href='https://www.ttc.ca/riding-the-ttc/parking' target='_blank' rel='noopener'>TTC, parking</a>, <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>Green P</a>, <a href='https://secure.toronto.ca/wes/eTPP/welcome.do' target='_blank' rel='noopener'>City of Toronto, temporary permit</a>.">Source : <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Code municipal, chapitre 910</a>, <a href='https://www.ttc.ca/riding-the-ttc/parking' target='_blank' rel='noopener'>TTC, stationnement</a>, <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>Green P</a>, <a href='https://secure.toronto.ca/wes/eTPP/welcome.do' target='_blank' rel='noopener'>Ville de Toronto, permis temporaire</a>.</p>
+
+      <h2 data-fr="Les applis" data-en="Apps">Les applis</h2>
+      <ul>
+  <li data-fr="<strong>Green P</strong> : l’appli officielle. Tu vois le prix, tu paies et tu ajoutes du temps à distance." data-en="<strong>Green P</strong>: the official app. See the price, pay and add time from your phone."><strong>Green P</strong> : l’appli officielle. Tu vois le prix, tu paies et tu ajoutes du temps à distance.</li>
+  <li data-fr="<a href='https://abedinio.github.io/parkfree-to/' target='_blank' rel='noopener'>ParkFreeTO</a> : une carte non officielle, faite avec les règlements de la Ville. Elle montre où se garer gratuitement, à l’heure que tu choisis." data-en="<a href='https://abedinio.github.io/parkfree-to/' target='_blank' rel='noopener'>ParkFreeTO</a>: an unofficial map made from City by-laws. It shows where you can park for free at the time you choose."><a href='https://abedinio.github.io/parkfree-to/' target='_blank' rel='noopener'>ParkFreeTO</a> : une carte non officielle, faite avec les règlements de la Ville. Elle montre où se garer gratuitement, à l’heure que tu choisis.</li>
+</ul>
+      <p class="petit" data-fr="Informations vérifiées en décembre 2026. Les prix peuvent changer." data-en="Information checked in December 2026. Prices can change.">Informations vérifiées en décembre 2026. Les prix peuvent changer.</p>
+    </div>
+  </section>
+
+
+  <div id="site-footer"></div>
+  <script src="/js/main.js"></script>
+  <script src="/js/leaflet.js"></script>
+  <script src="/js/lg-carte.js"></script>
+  <script src="/js/stationnement.js"></script>
+</body>
+</html>

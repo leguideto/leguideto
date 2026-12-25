@@ -5,7 +5,6 @@
    - Newsletter signup (homepage + every footer)
    - Live search (homepage cards, directory, guide highlight)
    - Contact form
-   - Interactive Leaflet map (map page)
    - Budget calculator (budget page)
    ============================================================ */
 
@@ -21,11 +20,13 @@
 
   /* ---------- Navigation model (single source of truth) ---------- */
   var NAV = [
-    { href: '/', fr: 'Accueil', en: 'Home' },
+    { href: '/', fr: 'Accueil', en: 'Home', menu: false },
     { href: '/guide', fr: 'Guide', en: 'Guide' },
     { href: '/directory', fr: 'Annuaire', en: 'Directory' },
     { href: '/map', fr: 'Carte', en: 'Map', menu: false },
     { href: '/toronto', fr: 'Quartiers', en: 'Neighbourhoods' },
+    { href: '/transport', fr: 'Transport', en: 'Transit' },
+    { href: '/stationnement', fr: 'Stationnement', en: 'Parking', menu: false },
     { href: '/garderies', fr: 'Garderies', en: 'Child care' },
     { href: '/budget', fr: 'Budget', en: 'Budget' },
     { href: '/money', fr: 'Économies', en: 'Savings' },
@@ -34,28 +35,6 @@
     { href: '/health', fr: 'Santé', en: 'Health' },
     { href: '/events', fr: 'Événements', en: 'Events' },
     { href: '/about', fr: 'À propos', en: 'About', menu: false }
-  ];
-
-  /* ---------- Francophone organizations (shared by directory + map) ---------- */
-  // Addresses checked on December 24, 2026. Pins are approximate: the popup links to directions by name and address.
-  var ORGS = [
-    {"name": "Centre francophone du Grand Toronto", "cats": ["settlement", "health", "employment"], "catFr": "Accueil & installation", "catEn": "Settlement", "address": "555 Richmond St W, bureau 300", "phone": "416-922-2672", "website": "centrefranco.org", "lat": 43.647, "lng": -79.402, "descFr": "Accueil des nouveaux arrivants, emploi, santé et aide juridique en français.", "descEn": "Newcomer services, employment, health and legal help in French."},
-    {"name": "Centre ON y va", "cats": ["family"], "catFr": "Familles", "catEn": "Families", "address": "20 Lower Spadina Ave", "phone": "", "website": "centresonyva.com", "lat": 43.6385, "lng": -79.3925, "descFr": "Jeux et activités gratuites pour les 0 à 6 ans avec un parent. Lundi au jeudi, 8 h 30 à 16 h 30.", "descEn": "Free play and activities for ages 0 to 6 with a parent. Monday to Thursday, 8:30 a.m. to 4:30 p.m."},
-    {"name": "Société économique de l'Ontario", "cats": ["employment"], "catFr": "Emploi", "catEn": "Employment", "address": "273 Richmond St W, bureau 100", "phone": "416-596-0220", "website": "seo-ont.ca", "lat": 43.6487, "lng": -79.3905, "descFr": "Emploi, entrepreneuriat et intégration économique.", "descEn": "Employment, entrepreneurship and economic integration."},
-    {"name": "ACCES Employment", "cats": ["employment"], "catFr": "Emploi", "catEn": "Employment", "address": "489 College St", "phone": "416-921-1800", "website": "accesemployment.ca", "lat": 43.6563, "lng": -79.4095, "descFr": "Services d'emploi, dont certains en français.", "descEn": "Employment services, some of them in French."},
-    {"name": "Alliance Française de Toronto", "cats": ["culture", "education"], "catFr": "Culture", "catEn": "Culture", "address": "24 Spadina Rd", "phone": "416-922-2014", "website": "alliance-francaise.ca", "lat": 43.6687, "lng": -79.4045, "descFr": "Films, concerts, conférences et cours de français.", "descEn": "Films, concerts, talks and French classes."},
-    {"name": "CHOQ FM 105.1", "cats": ["culture"], "catFr": "Culture & médias", "catEn": "Culture", "address": "330 Lansdowne Ave", "phone": "416-599-2666", "website": "choqfm.ca", "lat": 43.65, "lng": -79.44, "descFr": "La radio communautaire francophone de Toronto.", "descEn": "Toronto's francophone community radio."},
-    {"name": "TFO", "cats": ["culture", "education"], "catFr": "Culture & médias", "catEn": "Culture", "address": "21 College St", "phone": "416-968-0650", "website": "tfo.org", "lat": 43.6612, "lng": -79.385, "descFr": "Le média éducatif et culturel de langue française de l'Ontario.", "descEn": "Ontario's French-language educational and cultural media."},
-    {"name": "Collège Boréal", "cats": ["education", "employment", "settlement"], "catFr": "Éducation", "catEn": "Education", "address": "Distillery District", "phone": "416-289-5130", "website": "collegeboreal.ca", "lat": 43.6503, "lng": -79.3585, "descFr": "Collège de langue française : programmes, emploi et établissement.", "descEn": "French-language college: programs, employment and settlement."},
-    {"name": "Écoles secondaires, 330 Lansdowne", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "330 Lansdowne Ave", "phone": "", "website": "", "lat": 43.6506, "lng": -79.4393, "descFr": "Deux écoles secondaires de langue française sous le même toit.", "descEn": "Two French-language high schools under the same roof."},
-    {"name": "École secondaire Étienne-Brûlé", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Banbury Rd", "phone": "", "website": "csviamonde.ca", "lat": 43.752, "lng": -79.369, "descFr": "École secondaire de langue française.", "descEn": "French-language high school."},
-    {"name": "École secondaire Monseigneur-de-Charbonnel", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Près de la station Finch", "phone": "", "website": "cscmonavenir.ca", "lat": 43.786, "lng": -79.423, "descFr": "École secondaire catholique de langue française.", "descEn": "French-language Catholic high school."},
-    {"name": "École secondaire Michelle-O'Bonsawin", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Mountjoy Ave", "phone": "", "website": "csviamonde.ca", "lat": 43.6795, "lng": -79.3275, "descFr": "École secondaire de langue française.", "descEn": "French-language high school."},
-    {"name": "École secondaire Père-Philippe-Lamarche", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Eglinton Ave E", "phone": "", "website": "cscmonavenir.ca", "lat": 43.7405, "lng": -79.233, "descFr": "École secondaire catholique de langue française. Baccalauréat International.", "descEn": "French-language Catholic high school. International Baccalaureate."},
-    {"name": "École élémentaire Micheline-Saint-Cyr", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Près de Long Branch", "phone": "", "website": "csviamonde.ca", "lat": 43.5985, "lng": -79.543, "descFr": "École élémentaire de langue française.", "descEn": "French-language elementary school."},
-    {"name": "École Sainte-Marguerite-d'Youville", "cats": ["education"], "catFr": "Éducation", "catEn": "Education", "address": "Royal York Rd", "phone": "", "website": "cscmonavenir.ca", "lat": 43.6365, "lng": -79.508, "descFr": "École élémentaire catholique de langue française.", "descEn": "French-language Catholic elementary school."},
-    {"name": "Bibliothèque Northern District", "cats": ["library"], "catFr": "Bibliothèque", "catEn": "Library", "address": "Près de Yonge et Eglinton", "phone": "", "website": "torontopubliclibrary.ca", "lat": 43.7085, "lng": -79.3995, "descFr": "Grande collection en français, pour tous les âges.", "descEn": "Large French collection, for all ages."},
-    {"name": "Bibliothèque North York Central", "cats": ["library"], "catFr": "Bibliothèque", "catEn": "Library", "address": "Station North York Centre", "phone": "", "website": "torontopubliclibrary.ca", "lat": 43.7681, "lng": -79.4127, "descFr": "Beaucoup de livres en français.", "descEn": "Many books in French."}
   ];
 
   /* ---------- Language ---------- */
@@ -296,79 +275,6 @@
     el.style.color = ok ? '#2a9d4a' : 'var(--red)';
     if (ok) el.textContent = lang === 'fr' ? 'Merci ! Ton message a bien été envoyé.' : 'Thanks! Your message was sent.';
     else el.textContent = lang === 'fr' ? "Oups, une erreur s'est produite. Réessaie plus tard." : 'Oops, something went wrong. Please try again later.';
-  }
-
-  /* ---------- Map (Leaflet) ---------- */
-  function initMap() {
-    var el = document.getElementById('map');
-    if (!el || typeof L === 'undefined') return;
-
-    var map = L.map('map', { scrollWheelZoom: false }).setView([43.6532, -79.3832], 12);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(map);
-
-    var redIcon = L.divIcon({
-      className: 'lg-marker',
-      html: '<div style="background:#e8323c;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',
-      iconSize: [18, 18],
-      iconAnchor: [9, 18],
-      popupAnchor: [0, -18]
-    });
-
-    var lang = getLang();
-    var markers = ORGS.map(function (org) {
-      var m = L.marker([org.lat, org.lng], { icon: redIcon }).addTo(map);
-      m._org = org;
-      bindPopup(m, lang);
-      return m;
-    });
-
-    // expose so the language toggle can refresh popups
-    window.__lgMarkers = markers;
-    window.__lgMap = map;
-    map.fitBounds(L.latLngBounds(ORGS.map(function (o) { return [o.lat, o.lng]; })), { padding: [30, 30] });
-
-    // filter buttons
-    document.querySelectorAll('.map-filter').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var cat = btn.getAttribute('data-filter');
-        document.querySelectorAll('.map-filter').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        markers.forEach(function (m) {
-          var show = cat === 'all' || m._org.cats.indexOf(cat) !== -1;
-          if (show) m.addTo(map); else map.removeLayer(m);
-        });
-      });
-    });
-
-    // recalc size once laid out
-    setTimeout(function () { map.invalidateSize(); }, 200);
-  }
-
-  function bindPopup(marker, lang) {
-    var o = marker._org;
-    var cat = lang === 'fr' ? o.catFr : o.catEn;
-    var desc = lang === 'fr' ? o.descFr : o.descEn;
-    var phoneLbl = lang === 'fr' ? 'Tél' : 'Phone';
-    marker.bindPopup(
-      '<div class="map-popup">' +
-        '<span class="badge">' + cat + '</span>' +
-        '<h4>' + o.name + '</h4>' +
-        '<p>' + desc + '</p>' +
-        '<p>📍 ' + o.address + '</p>' +
-        (o.phone ? '<p>📞 ' + phoneLbl + ' : <a href="tel:+1' + o.phone.replace(/-/g, '') + '">' + o.phone + '</a></p>' : '') +
-        '<p><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.name + ', ' + o.address + ', Toronto') + '" target="_blank" rel="noopener">' + (lang === 'fr' ? 'Itinéraire' : 'Directions') + '</a></p>' +
-        (o.website ? '<p><a href="https://' + o.website + '" target="_blank" rel="noopener">' + o.website + '</a></p>' : '') +
-      '</div>'
-    );
-  }
-
-  function refreshMapPopups() {
-    if (!window.__lgMarkers) return;
-    var lang = getLang();
-    window.__lgMarkers.forEach(function (m) { bindPopup(m, lang); });
   }
 
   /* ---------- Budget calculator ---------- */
@@ -727,7 +633,6 @@
     initFilters();
     initSearch();
     initContactForm();
-    initMap();
     initBudget();
     initGuideChecklist();
     initCostCalculator();
@@ -735,7 +640,6 @@
   });
 
   function afterLangChange() {
-    refreshMapPopups();
     if (document.getElementById('budget-sliders')) recalcBudget();
     if (typeof window.__lgGuideRefresh === 'function') window.__lgGuideRefresh();
   }

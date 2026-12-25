@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>leGuideTO — Se déplacer</title>
+  <meta name="description" data-fr="Subway, streetcars, bus et trains GO : la carte interactive de Toronto." data-en="Subway, streetcars, buses and GO trains: the interactive map of Toronto." content="Subway, streetcars, bus et trains GO : la carte interactive de Toronto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/leaflet.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow" data-fr="Se déplacer" data-en="Getting around">Se déplacer</span>
+      <h1 data-fr="Subway, streetcar et bus" data-en="Subway, streetcar and bus">Subway, streetcar et bus</h1>
+      <p data-fr="Trouve ta ligne, ta station et les bus qui passent à côté." data-en="Find your route, your station and the buses nearby.">Trouve ta ligne, ta station et les bus qui passent à côté.</p>
+    </div>
+  </section>
+
+  <section class="section carte-section">
+    <div class="container">
+      <div class="lg-transport"></div>
+      <p class="petit" data-fr="Données officielles de la TTC (horaires du 20 décembre 2026 au 2 janvier 2027) et de GO Transit. Un détour ou des travaux peuvent changer un trajet : vérifie sur <a href='https://www.ttc.ca' target='_blank' rel='noopener'>ttc.ca</a> avant de partir. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto." data-en="Official data from the TTC (schedules for December 20, 2026 to January 2, 2027) and GO Transit. A detour or roadwork can change a route: check <a href='https://www.ttc.ca' target='_blank' rel='noopener'>ttc.ca</a> before you go. Contains information licensed under the Open Government Licence – Toronto.">Données officielles de la TTC (horaires du 20 décembre 2026 au 2 janvier 2027) et de GO Transit. Un détour ou des travaux peuvent changer un trajet : vérifie sur <a href='https://www.ttc.ca' target='_blank' rel='noopener'>ttc.ca</a> avant de partir. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto.</p>
+    </div>
+  </section>
+
+  <section class="section gray-bg">
+    <div class="container container-narrow prose">
+      <h2 style="margin-top:0" data-fr="Combien ça coûte ?" data-en="How much does it cost?">Combien ça coûte ?</h2>
+      <div class="prix">
+        <div><strong>3,30 $</strong><span data-fr="le trajet TTC, avec PRESTO ou ta carte bancaire" data-en="per TTC ride, with PRESTO or your bank card">le trajet TTC, avec PRESTO ou ta carte bancaire</span></div>
+        <div><strong>2 h</strong><span data-fr="de correspondances incluses" data-en="of transfers included">de correspondances incluses</span></div>
+      </div>
+      <ul>
+  <li data-fr="Après <strong>47 trajets payés</strong> dans le mois avec la même carte, les suivants sont gratuits." data-en="After <strong>47 paid rides</strong> in a month with the same card, the rest are free.">Après <strong>47 trajets payés</strong> dans le mois avec la même carte, les suivants sont gratuits.</li>
+  <li data-fr="Les enfants de <strong>12 ans et moins</strong> ne paient pas, sur la TTC, GO et UP Express." data-en="Children <strong>12 and under</strong> ride free on the TTC, GO and UP Express.">Les enfants de <strong>12 ans et moins</strong> ne paient pas, sur la TTC, GO et UP Express.</li>
+  <li data-fr="Avec One Fare, tu ne paies pas deux fois quand tu passes de GO à la TTC, ou l’inverse. Utilise la même carte." data-en="With One Fare, you do not pay twice when you switch between GO and the TTC. Use the same card.">Avec One Fare, tu ne paies pas deux fois quand tu passes de GO à la TTC, ou l’inverse. Utilise la même carte.</li>
+  <li data-fr="Dans le GO, passe ta carte <strong>en montant et en descendant</strong>. Le prix dépend de la distance." data-en="On GO, tap your card <strong>on and off</strong>. The price depends on the distance.">Dans le GO, passe ta carte <strong>en montant et en descendant</strong>. Le prix dépend de la distance.</li>
+</ul>
+      <p class="source" data-fr="Source : <a href='https://www.ttc.ca/Fares-and-passes' target='_blank' rel='noopener'>TTC, tarifs</a>, <a href='https://www.gotransit.com/en/ways-to-pay/fare-information' target='_blank' rel='noopener'>GO Transit, tarifs</a>." data-en="Source: <a href='https://www.ttc.ca/Fares-and-passes' target='_blank' rel='noopener'>TTC, fares</a>, <a href='https://www.gotransit.com/en/ways-to-pay/fare-information' target='_blank' rel='noopener'>GO Transit, fares</a>.">Source : <a href='https://www.ttc.ca/Fares-and-passes' target='_blank' rel='noopener'>TTC, tarifs</a>, <a href='https://www.gotransit.com/en/ways-to-pay/fare-information' target='_blank' rel='noopener'>GO Transit, tarifs</a>.</p>
+
+      <h2 data-fr="Aller à l’aéroport Pearson" data-en="Getting to Pearson Airport">Aller à l’aéroport Pearson</h2>
+      <p data-fr="L’UP Express part de Union Station et met 28 minutes. Il s’arrête aussi à Bloor et à Weston." data-en="The UP Express leaves from Union Station and takes 28 minutes. It also stops at Bloor and Weston.">L’UP Express part de Union Station et met 28 minutes. Il s’arrête aussi à Bloor et à Weston.</p>
+      <p class="source" data-fr="Source : <a href='https://www.upexpress.com' target='_blank' rel='noopener'>UP Express</a>." data-en="Source: <a href='https://www.upexpress.com' target='_blank' rel='noopener'>UP Express</a>.">Source : <a href='https://www.upexpress.com' target='_blank' rel='noopener'>UP Express</a>.</p>
+
+      <h2 data-fr="En voiture" data-en="By car">En voiture</h2>
+      <p data-fr="Regarde le prix du stationnement rue par rue avant de partir." data-en="Check the parking price street by street before you leave.">Regarde le prix du stationnement rue par rue avant de partir.</p>
+      <p><a class="btn" href="/stationnement" data-fr="Voir la carte du stationnement" data-en="See the parking map">Voir la carte du stationnement</a></p>
+      <p class="petit" data-fr="Informations vérifiées en décembre 2026." data-en="Information checked in December 2026.">Informations vérifiées en décembre 2026.</p>
+    </div>
+  </section>
+
+
+  <div id="site-footer"></div>
+  <script src="/js/main.js"></script>
+  <script src="/js/leaflet.js"></script>
+  <script src="/js/lg-carte.js"></script>
+  <script src="/js/transport.js"></script>
+</body>
+</html>

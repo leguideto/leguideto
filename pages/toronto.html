@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/leaflet.css" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body data-hero-alt="Toronto vue aérienne des quartiers / Toronto neighbourhoods aerial">
@@ -29,7 +30,7 @@
         <button type="button" class="couche-btn" data-couche="codes" aria-pressed="true" data-fr="Codes postaux" data-en="Postal codes">Codes postaux</button>
         <button type="button" class="couche-btn" data-couche="villes" aria-pressed="false" data-fr="Les 6 anciennes villes" data-en="The 6 former cities">Les 6 anciennes villes</button>
         <button type="button" class="couche-btn" data-couche="quartiers" aria-pressed="false" data-fr="158 quartiers" data-en="158 neighbourhoods">158 quartiers</button>
-        <button type="button" class="couche-btn" data-couche="metro" aria-pressed="false" data-fr="Métro" data-en="Subway">Métro</button>
+        <button type="button" class="couche-btn" data-couche="metro" aria-pressed="false" data-fr="Subway, streetcar et bus" data-en="Subway, streetcar and bus">Subway, streetcar et bus</button>
         <button type="button" class="couche-btn" data-couche="gta" aria-pressed="false" data-fr="Grand Toronto" data-en="Greater Toronto">Grand Toronto</button>
       </div>
       <form id="carte-form" class="carte-form" autocomplete="off">
@@ -38,7 +39,8 @@
         <button type="submit" class="btn" data-fr="Chercher" data-en="Search">Chercher</button>
       </form>
       <p id="carte-reponse" class="carte-reponse" role="status" aria-live="polite"></p>
-      <div class="carte-grille">
+      <div class="lg-transport" id="carte-subway" data-attend hidden></div>
+      <div class="carte-grille" id="carte-dessin">
         <div class="carte-gauche">
           <div class="carte-cadre">
             <svg viewBox="0 0 1000 737" role="img" aria-label="Carte de Toronto / Map of Toronto"></svg>
@@ -80,19 +82,6 @@
 <p data-fr="Touche un quartier, ou écris son nom au-dessus." data-en="Tap a neighbourhood, or type its name above.">Touche un quartier, ou écris son nom au-dessus.</p>
 <div id="fiche-quartier" class="fiche-quartier" aria-live="polite"></div>
 </article>
-<article id="z-metro" hidden>
-<h3 data-fr="Métro et train léger" data-en="Subway and light rail">Métro et train léger</h3>
-<ul class="lignes">
-<li data-fr="<i style='background:#f0b400'>1</i>Yonge-University" data-en="<i style='background:#f0b400'>1</i>Yonge-University"><i style='background:#f0b400'>1</i>Yonge-University</li>
-<li data-fr="<i style='background:#00a050'>2</i>Bloor-Danforth" data-en="<i style='background:#00a050'>2</i>Bloor-Danforth"><i style='background:#00a050'>2</i>Bloor-Danforth</li>
-<li data-fr="<i style='background:#a51e87'>4</i>Sheppard" data-en="<i style='background:#a51e87'>4</i>Sheppard"><i style='background:#a51e87'>4</i>Sheppard</li>
-<li data-fr="<i style='background:#f07d00'>5</i>Eglinton, de Mount Dennis à Kennedy" data-en="<i style='background:#f07d00'>5</i>Eglinton, from Mount Dennis to Kennedy"><i style='background:#f07d00'>5</i>Eglinton, de Mount Dennis à Kennedy</li>
-<li data-fr="<i style='background:#8c8c8c'>6</i>Finch West, jusqu’à Humber College" data-en="<i style='background:#8c8c8c'>6</i>Finch West, to Humber College"><i style='background:#8c8c8c'>6</i>Finch West, jusqu’à Humber College</li>
-<li data-fr="<i style='background:#0073c8'>O</i>Ligne Ontario, en construction (années 2030)" data-en="<i style='background:#0073c8'>O</i>Ontario Line, under construction (2030s)"><i style='background:#0073c8'>O</i>Ligne Ontario, en construction (années 2030)</li>
-</ul>
-<p data-fr="La ligne 3, à Scarborough, a fermé en 2023." data-en="Line 3, in Scarborough, closed in 2023.">La ligne 3, à Scarborough, a fermé en 2023.</p>
-<p><a href="https://www.ttc.ca/routes-and-schedules" target="_blank" rel="noopener" data-fr="Plans et horaires de la TTC" data-en="TTC maps and schedules">Plans et horaires de la TTC</a></p>
-</article>
 <article id="z-gta" hidden>
 <h3 data-fr="Le Grand Toronto (GTA)" data-en="The Greater Toronto Area (GTA)">Le Grand Toronto (GTA)</h3>
 <p data-fr="C’est la Ville de Toronto, plus quatre régions autour. Chaque ville a son maire et ses services." data-en="It is the City of Toronto plus four regions around it. Each city has its own mayor and services.">C’est la Ville de Toronto, plus quatre régions autour. Chaque ville a son maire et ses services.</p>
@@ -110,7 +99,7 @@
 <h3 data-fr="Downtown" data-en="Downtown">Downtown</h3>
 <p data-fr="De la rue Bathurst à la rivière Don, et du lac jusqu’aux voies ferrées au nord de Bloor. La Ville compte 17 km²." data-en="From Bathurst Street to the Don River, and from the lake to the railway tracks north of Bloor. The City counts 17 km².">De la rue Bathurst à la rivière Don, et du lac jusqu’aux voies ferrées au nord de Bloor. La Ville compte 17 km².</p>
 <h4 data-fr="Se déplacer" data-en="Getting around">Se déplacer</h4>
-<p data-fr="Lignes 1 et 2 du métro. Streetcars sur Queen, King et Spadina. À Union Station : métro, trains GO, VIA Rail et UP Express vers l’aéroport Pearson en 28 minutes." data-en="Subway lines 1 and 2. Streetcars on Queen, King and Spadina. At Union Station: subway, GO trains, VIA Rail and the UP Express to Pearson Airport in 28 minutes.">Lignes 1 et 2 du métro. Streetcars sur Queen, King et Spadina. À Union Station : métro, trains GO, VIA Rail et UP Express vers l’aéroport Pearson en 28 minutes.</p>
+<p data-fr="Lignes 1 et 2 du subway. Streetcars sur Queen, King et Spadina. À Union Station : subway, trains GO, VIA Rail et UP Express vers l’aéroport Pearson en 28 minutes." data-en="Subway lines 1 and 2. Streetcars on Queen, King and Spadina. At Union Station: subway, GO trains, VIA Rail and the UP Express to Pearson Airport in 28 minutes.">Lignes 1 et 2 du subway. Streetcars sur Queen, King et Spadina. À Union Station : subway, trains GO, VIA Rail et UP Express vers l’aéroport Pearson en 28 minutes.</p>
 <h4 data-fr="À voir" data-en="What to see">À voir</h4>
 <ul>
   <li data-fr="Marché St. Lawrence et Distillery District" data-en="St. Lawrence Market and the Distillery District">Marché St. Lawrence et Distillery District</li>
@@ -283,6 +272,9 @@
   <div id="site-footer"></div>
 
   <script src="/js/main.js"></script>
+  <script src="/js/leaflet.js"></script>
+  <script src="/js/lg-carte.js"></script>
+  <script src="/js/transport.js"></script>
   <script src="/js/carte.js"></script>
 </body>
 </html>

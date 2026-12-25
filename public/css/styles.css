@@ -580,24 +580,47 @@ td { font-size: 0.98rem; }
 .cta-band h2 { color: #fff; }
 .cta-band p { color: #c9c9cc; max-width: 50ch; margin: 0 auto 26px; }
 
-/* ---------- Map ---------- */
-#map {
-  height: 560px;
-  max-height: 70vh;
-  width: 100%;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  z-index: 1;
-}
-.leaflet-popup-content { font-family: 'DM Sans', sans-serif; }
-.map-popup h4 { font-family: 'Fraunces', serif; font-size: 1.1rem; margin-bottom: 4px; }
-.map-popup .badge {
-  display: inline-block; background: #fff0f0; color: var(--red);
-  border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-bottom: 8px;
-}
-.map-popup p { margin: 3px 0; font-size: 0.92rem; color: var(--muted); }
-.map-popup a { font-weight: 700; }
+/* ---------- Detailed maps (lg-carte.js) ---------- */
+.lg-carte { height: 620px; max-height: 76vh; width: 100%; border-radius: var(--radius); background: #f7f7f4; z-index: 1; overflow: hidden; }
+.lg-carte .leaflet-control-zoom { border: 0; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2); }
+.lg-carte .leaflet-control-zoom a { width: 40px; height: 40px; line-height: 40px; font-size: 20px; color: var(--ink); }
+.lg-carte .leaflet-control-attribution { font-size: 11px; }
+.lg-carte .leaflet-interactive { cursor: pointer; }
+.lg-carte:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.lg-noms { background: none; border: 0; }
+.lg-nom { display: block; box-sizing: border-box; white-space: nowrap; font-family: 'DM Sans', sans-serif; font-weight: 600; color: var(--ink); text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 4px #fff; overflow: visible; }
+.lg-nom.fort { font-weight: 700; }
+.lg-nom.go { color: #1f5c2a; }
+.lg-nom.lg-rue { color: #6d6d73; font-weight: 500; }
+.lg-nom.lg-num { color: #fff; border-radius: 999px; font-weight: 700; text-shadow: none; box-shadow: 0 0 0 1.5px #fff; }
+.leaflet-popup-content { font-family: 'DM Sans', sans-serif; font-size: 15px; }
+.rond { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.couche-btn { display: inline-flex; align-items: center; gap: 8px; }
+.rond.vide { width: 13px; height: 13px; border: 3px solid; background: #fff; }
+#carte-subway { margin-top: 18px; }
+.couches + .carte-grille { margin-top: 20px; }
+.carte-form + .carte-grille { margin-top: 18px; }
+.couche-btn[aria-pressed="true"] .rond { box-shadow: 0 0 0 2px #fff; }
+.numeros { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.num { border: 0; border-radius: 999px; color: #fff; font: 700 14px/1 'DM Sans', sans-serif; padding: 8px 12px; min-width: 38px; cursor: pointer; }
+.num:hover { filter: brightness(0.88); }
+.num:focus-visible, .carte-panneau .lien:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.carte-panneau .lien { background: none; border: 0; padding: 5px 0; color: var(--ink); font: 500 1rem/1.35 'DM Sans', sans-serif; text-align: left; text-decoration: underline; text-decoration-color: #c4c4c9; text-underline-offset: 3px; cursor: pointer; }
+.carte-panneau .lien:hover { text-decoration-color: currentColor; }
+.carte-panneau > .lien { color: var(--red-dark); font-weight: 700; text-decoration: none; margin-top: 8px; }
+.carte-panneau .stations { margin-top: 2px; }
+.carte-panneau .stations li { margin-bottom: 0; }
+.carte-panneau ol.stations { columns: 2; column-gap: 34px; margin-left: 24px; }
+.carte-panneau ul.stations { list-style: none; margin-left: 0; }
+.carte-panneau h4 .rond { margin-right: 8px; }
+.prix-rue { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 2px !important; }
+.prix-rue strong { font: 600 1.7rem/1.1 'Fraunces', Georgia, serif; }
+.source { font-size: 0.92rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 4px 0 22px !important; }
+.source a { font-weight: 600; }
+.boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+.lg-transport[hidden], .carte-grille[hidden], .carte-form[hidden] { display: none; }
+@media (min-width: 920px) { .carte-panneau.defile, .lg-transport .carte-panneau, #stationnement .carte-panneau { max-height: 620px; overflow-y: auto; padding-right: 8px; } }
+@media (max-width: 599px) { .lg-carte { height: 64vh; } .carte-panneau ol.stations { column-gap: 18px; } }
 
 /* ---------- Budget calculator ---------- */
 .budget-grid { display: grid; gap: 36px; grid-template-columns: 1fr; }
@@ -1110,6 +1133,7 @@ a[href^="http"]:not(.btn):not(.photo-credit):not(.brand)::after {
 .prix strong { display: block; font: 600 3.2rem/1.1 'Fraunces', Georgia, serif; }
 .prix span { color: var(--muted); }
 .noms { columns: 2; column-gap: 36px; list-style: none; margin: 0 0 22px !important; }
+.noms li span { display: block; color: var(--muted); font-size: 0.93rem; }
 .noms li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--line); margin: 0 !important; }
 .etapes { margin: 0 0 18px 24px; }
 .etapes li { margin-bottom: 9px; padding-left: 4px; }

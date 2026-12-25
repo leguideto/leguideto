@@ -3,55 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>leGuideTO — Carte des services francophones</title>
-  <meta name="description" data-fr="La carte interactive des organismes francophones du Grand Toronto." data-en="The interactive map of francophone organizations in the GTA." content="Carte des services francophones de Toronto." />
+  <title>leGuideTO — Carte des services en français</title>
+  <meta name="description" data-fr="Écoles, bibliothèques, emploi, culture : les services en français de Toronto sur une carte." data-en="Schools, libraries, jobs, culture: services in French in Toronto on a map." content="Écoles, bibliothèques, emploi, culture : les services en français de Toronto sur une carte." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
-  <!-- Leaflet (free, open-source map library) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/css/leaflet.css" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
-<body data-hero-alt="Toronto vue de la ville / Toronto city view">
+<body>
 
   <div id="site-header"></div>
 
   <section class="page-head">
     <div class="container">
       <span class="eyebrow" data-fr="Sur le terrain" data-en="On the ground">Sur le terrain</span>
-      <h1 data-fr="La carte des services francophones" data-en="The francophone services map">La carte des services francophones</h1>
-      <p data-fr="Repère les organismes francophones du Grand Toronto. Clique sur un marqueur pour voir l'adresse, le téléphone et le site web. Filtre par type de service." data-en="Find the GTA's francophone organizations. Click a marker to see the address, phone and website. Filter by service type.">Repère les organismes francophones du Grand Toronto. Clique sur un marqueur pour voir l'adresse, le téléphone et le site web. Filtre par type de service.</p>
+      <h1 data-fr="La carte des services en français" data-en="The map of services in French">La carte des services en français</h1>
+      <p data-fr="Écoles, bibliothèques, emploi, culture : touche un point pour voir l’adresse et l’itinéraire." data-en="Schools, libraries, jobs, culture: tap a point to see the address and directions.">Écoles, bibliothèques, emploi, culture : touche un point pour voir l’adresse et l’itinéraire.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section carte-section">
     <div class="container">
-
-      <div class="filters">
-        <button class="filter-btn map-filter active" data-filter="all" data-fr="Tout" data-en="All">Tout</button>
-        <button class="filter-btn map-filter" data-filter="settlement" data-fr="Installation" data-en="Settlement">Installation</button>
-        <button class="filter-btn map-filter" data-filter="employment" data-fr="Emploi" data-en="Employment">Emploi</button>
-        <button class="filter-btn map-filter" data-filter="health" data-fr="Santé" data-en="Health">Santé</button>
-        <button class="filter-btn map-filter" data-filter="education" data-fr="Éducation" data-en="Education">Éducation</button>
-        <button class="filter-btn map-filter" data-filter="culture" data-fr="Culture" data-en="Culture">Culture</button>
-        <button class="filter-btn map-filter" data-filter="family" data-fr="Familles" data-en="Families">Familles</button>
-        <button class="filter-btn map-filter" data-filter="library" data-fr="Bibliothèques" data-en="Libraries">Bibliothèques</button>
-      </div>
-
-      <div id="map" role="application" aria-label="Map of francophone services in the GTA"></div>
-
-      <div class="tip" style="margin-top:24px">
-        <h4 data-fr="💡 Astuce" data-en="💡 Tip">💡 Astuce</h4>
-        <p data-fr="Les points sont approximatifs. Confirme l'adresse et les heures avant de te déplacer. Voir aussi <a href='/directory'>l'annuaire</a> et <a href='/toronto'>la carte des quartiers</a>." data-en="Pins are approximate. Confirm the address and opening hours before you go. See also <a href='/directory'>the directory</a> and <a href='/toronto'>the neighbourhood map</a>.">Les points sont approximatifs. Confirme l'adresse et les heures avant de te déplacer. Voir aussi <a href='/directory'>l'annuaire</a> et <a href='/toronto'>la carte des quartiers</a>.</p>
-      </div>
-
+      <div id="services"></div>
+      <p class="petit" data-fr="Écoles : <a href='https://data.ontario.ca/dataset/school-information-and-student-demographics' target='_blank' rel='noopener'>ministère de l’Éducation de l’Ontario, 2024-2025</a>. Bibliothèques : <a href='https://www.torontopubliclibrary.ca' target='_blank' rel='noopener'>bibliothèque publique de Toronto</a>. Confirme l'adresse et les heures avant de te déplacer. D'autres organismes sont dans <a href='/directory'>l'annuaire</a>." data-en="Schools: <a href='https://data.ontario.ca/dataset/school-information-and-student-demographics' target='_blank' rel='noopener'>Ontario Ministry of Education, 2024–2025</a>. Libraries: <a href='https://www.torontopubliclibrary.ca' target='_blank' rel='noopener'>Toronto Public Library</a>. Confirm the address and hours before you go. More organizations are in <a href='/directory'>the directory</a>.">Écoles : <a href='https://data.ontario.ca/dataset/school-information-and-student-demographics' target='_blank' rel='noopener'>ministère de l’Éducation de l’Ontario, 2024-2025</a>. Bibliothèques : <a href='https://www.torontopubliclibrary.ca' target='_blank' rel='noopener'>bibliothèque publique de Toronto</a>. Confirme l'adresse et les heures avant de te déplacer. D'autres organismes sont dans <a href='/directory'>l'annuaire</a>.</p>
     </div>
   </section>
+
 
   <div id="site-footer"></div>
-
-  <!-- Leaflet JS must load before main.js so initMap() can use L -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="/js/main.js"></script>
+  <script src="/js/leaflet.js"></script>
+  <script src="/js/lg-carte.js"></script>
+  <script src="/js/services.js"></script>
 </body>
 </html>

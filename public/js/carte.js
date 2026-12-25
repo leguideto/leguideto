@@ -15,7 +15,6 @@
   var FSA = { M1: '#ff9696', M2: '#ffc378', M3: '#f8e16e', M4: '#96c8ff', M5: '#b9a5ff', M6: '#8cdca0', M8: '#ffa5d7', M9: '#a5e1e1' };
   var VILLE = { 'Ancienne ville de Toronto': '#b9a5ff', 'East York': '#96c8ff', 'York': '#f8e16e', 'North York': '#ffc378', 'Scarborough': '#ff9696', 'Etobicoke': '#a5e1e1' };
   var DOUX = ['#ffd9d9', '#ffe6c7', '#fdf3bd', '#d6e9ff', '#e4dcff', '#d3f2da', '#ffdff0', '#d8f2f2'];
-  var LIGNE = { '1': '#f0b400', '2': '#00a050', '4': '#a51e87', '5': '#f07d00', '6': '#8c8c8c', OL: '#0073c8' };
   var REGION = {
     Peel: ['#ffc88c', 'Mississauga', 'Brampton', 'Caledon'],
     Halton: ['#afdea5', 'Oakville', 'Burlington', 'Milton', 'Halton Hills'],
@@ -137,17 +136,6 @@
       D.quartiers.forEach(function (o, i) {
         zone(g, o.d, DOUX[(i * 5) % 8], o.n, function () { quartier(o); }).setAttribute('data-n', o.n);
       });
-    } else if (c === 'metro') {
-      D.villes.forEach(function (o) { zone(g, o.d, '#f3f3f4'); });
-      ['OL', '6', '5', '4', '2', '1'].forEach(function (k) {
-        el('path', { d: D.lignes[k], 'class': 'ligne blanc' }, h);
-        el('path', { d: D.lignes[k], 'class': 'ligne' + (k === 'OL' ? ' futur' : ''), stroke: LIGNE[k] }, h);
-      });
-      D.badges.forEach(function (b) {
-        var q = el('g', { 'class': 'badge-ligne' }, h);
-        el('circle', { cx: b[1], cy: b[2], fill: LIGNE[b[0]] }, q);
-        texte(q, b[1], b[2], b[0] === 'OL' ? 'O' : b[0], 'num');
-      });
     } else {
       D.gta.forEach(function (o) {
         var r = Object.keys(REGION).filter(function (k) { return REGION[k].indexOf(o.n) > 0; })[0];
@@ -204,8 +192,16 @@
   }
   function changer(c, silence) {
     etat.couche = c; etat.secteur = null; etat.code = null;
-    document.querySelectorAll('.couche-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-couche') === c); });
+    document.querySelectorAll('.couche-btn[data-couche]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-couche') === c); });
     document.querySelectorAll('.secteur-btn').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    var ttc = c === 'metro', bloc = document.getElementById('carte-subway');
+    document.getElementById('carte-dessin').hidden = document.getElementById('carte-form').hidden = reponse.hidden = ttc;
+    bloc.hidden = !ttc;
+    if (ttc) {
+      if (window.LGTransport) LGTransport.monter(bloc);
+      if (bloc.lgCarte) bloc.lgCarte.invalidateSize();
+      return;
+    }
     document.getElementById('carte-secteurs').hidden = c !== 'codes';
     reponse.innerHTML = '';
     cancelAnimationFrame(anim);
@@ -243,14 +239,14 @@
   }
 
   document.getElementById('carte-form').addEventListener('submit', function (e) { e.preventDefault(); if (D) chercher(); });
-  document.querySelectorAll('.couche-btn').forEach(function (b) { b.addEventListener('click', function () { if (D) changer(b.getAttribute('data-couche')); }); });
+  document.querySelectorAll('.couche-btn[data-couche]').forEach(function (b) { b.addEventListener('click', function () { if (D) changer(b.getAttribute('data-couche')); }); });
   document.querySelectorAll('.secteur-btn').forEach(function (b) { b.addEventListener('click', function () { if (D) choisir(b.getAttribute('data-s')); }); });
   retour.addEventListener('click', function () { choisir(null); });
   window.addEventListener('resize', function () { if (D) { poserVue(vue); toutPlacer(vue); } });
 
   // Redraw labels when the language changes (main.js sets <html lang>).
   new MutationObserver(function () {
-    if (!D) return;
+    if (!D || etat.couche === 'metro') return;
     var v = vue; dessiner(); poserVue(v); toutPlacer(v);
     if (etat.code) dire(D.codes.filter(function (o) { return o.c === etat.code; })[0]); else reponse.innerHTML = '';
     document.getElementById('fiche-quartier').innerHTML = '';
