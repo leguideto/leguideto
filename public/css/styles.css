@@ -623,6 +623,10 @@ td { font-size: 0.98rem; }
 .verdict { font: 600 1.6rem/1.2 'Fraunces', Georgia, serif; margin: 10px 0 6px !important; }
 .carte-panneau .horaire { list-style: none; margin-left: 0; }
 .horaire li { display: flex; gap: 10px; align-items: baseline; }
+#modes { scroll-margin-top: 96px; }
+.table-serree table { min-width: 0; }
+.table-serree td:last-child, .table-serree th:last-child { width: 38%; }
+.avis-carte { background: #fff6df; border-radius: 12px; padding: 12px 16px; font-size: 0.97rem; margin: 0 0 18px; max-width: 78ch; }
 .carte-panneau .avis { background: #fff6df; border-radius: 12px; padding: 12px 16px; font-size: 0.95rem; }
 .couche-btn { display: inline-flex; align-items: center; gap: 8px; }
 .rond.vide { width: 13px; height: 13px; border: 3px solid; background: #fff; }

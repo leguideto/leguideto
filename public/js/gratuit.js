@@ -252,6 +252,12 @@ window.LGGratuit = (function () {
     var ancre = window.__ancre || location.hash, lieu = ancre.match(/^#gratuit@(-?[\d.]+),(-?[\d.]+)$/);
     montrer(/^#gratuit/.test(ancre) ? 'gratuit' : 'prix');
     if (lieu) libre.lgAller(+lieu[1], +lieu[2]);
+    // A link to the free view lands on the two buttons, so the day and time are in sight.
+    if (/^#gratuit/.test(ancre)) {
+      var haut = function () { barre.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      haut();
+      if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(haut, 60); });
+    }
   }
   if (typeof document !== 'undefined') modes();
   return { etat: etat, duree: duree, active: active, modes: modes };
