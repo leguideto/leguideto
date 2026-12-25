@@ -53,8 +53,8 @@
       cats: ['settlement', 'employment'],
       catFr: 'Accueil & installation', catEn: 'Settlement',
       address: 'Toronto, ON',
-      phone: '416-431-1144',
-      website: 'lapasserelle.ca',
+      phone: '416-934-0588',
+      website: 'passerelle-ide.com',
       lat: 43.6512, lng: -79.3790,
       descFr: "Intégration et développement économique : accompagnement à l'emploi, entrepreneuriat, services aux familles et aux jeunes.",
       descEn: 'Integration and economic development: employment support, entrepreneurship, services for families and youth.'
@@ -409,8 +409,8 @@
       presets: [{ fr: '1 chambre', en: '1-bdr', v: 2300 }, { fr: 'Chambre', en: 'Room', v: 900 }, { fr: 'Sous-sol', en: 'Basement', v: 1500 }] },
     { key: 'groceries', fr: 'Épicerie', en: 'Groceries', min: 200, max: 1200, def: 400, step: 25, color: '#f0883e',
       presets: [{ fr: 'Solo', en: 'Single', v: 400 }, { fr: 'Couple', en: 'Couple', v: 650 }, { fr: 'Famille 4', en: 'Family 4', v: 900 }] },
-    { key: 'transport', fr: 'Transport', en: 'Transport', min: 0, max: 1000, def: 156, step: 10, color: '#3fb950',
-      presets: [{ fr: 'TTC', en: 'TTC pass', v: 156 }, { fr: 'Voiture', en: 'Car', v: 800 }] },
+    { key: 'transport', fr: 'Transport', en: 'Transport', min: 0, max: 1000, def: 155, step: 10, color: '#3fb950',
+      presets: [{ fr: 'TTC', en: 'TTC', v: 155 }, { fr: 'Voiture', en: 'Car', v: 800 }] },
     { key: 'phone', fr: 'Téléphone', en: 'Phone', min: 15, max: 120, def: 55, step: 5, color: '#2f81f7',
       presets: [{ fr: 'Éco', en: 'Budget', v: 25 }, { fr: 'Moyen', en: 'Mid', v: 55 }, { fr: 'Premium', en: 'Premium', v: 85 }] },
     { key: 'internet', fr: 'Internet', en: 'Internet', min: 30, max: 120, def: 60, step: 5, color: '#a371f7', presets: [] },
@@ -612,7 +612,7 @@
   };
   var GROCERY = { budget: 400, mid: 722, premium: 1000 };
   var GROC_FACTOR = { p1: 0.7, p2: 1.0, f3: 1.3, f4: 1.6 };
-  var TRANSPORT = { ttc: 156, car: 800, both: 956 };
+  var TRANSPORT = { ttc: 155, car: 800, both: 955 };
   var HYDRO = 145, PHONE = 55, INTERNET = 60, CHILDCARE = 440;
 
   function initCostCalculator() {
