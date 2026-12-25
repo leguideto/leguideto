@@ -2,7 +2,7 @@
 
 | File | Content | Source |
 |---|---|---|
-| `transport.json`, `arrets.json` | TTC routes, stations and stops (schedules of Dec 20, 2026 to Jan 2, 2027); GO Transit and UP Express lines | TTC Routes and Schedules (City of Toronto Open Data); GO Transit GTFS (Metrolinx) |
+| `transport.json`, `arrets.json` | TTC routes, stations and stops (schedules of Dec 20, 2026 to Jan 2, 2027); GO Transit and UP Express lines | TTC Routes and Schedules (City of Toronto Open Data, file downloaded on December 25, 2026; every line, stop and station checked against it); GO Transit GTFS (Metrolinx) |
 | `stationnement.json` | Price, hours and maximum stay of paid street parking | Toronto Municipal Code, Chapter 910, Schedule 1 (By-law 253-2026), placed on the map by ParkFreeTO |
 | `gratuit/` | By-law rules for each side of each street (free, paid, permit, no parking), read December 24, 2026; addresses and intersections for the search | City of Toronto Open Data: Traffic and Parking By-law Schedules (Chapter 950), On-Street Permit Parking Areas, Address Points, Intersection File; By-law 253-2026. Placed on the map by ParkFreeTO |
 | `greenp.json` | Green P and TTC commuter lots, posted prices read on December 24, 2026 | parking.greenp.com, collected by ParkFreeTO |
