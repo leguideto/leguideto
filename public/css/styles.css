@@ -519,6 +519,8 @@ td { font-size: 0.98rem; }
 .app-card .valeur { font: 600 1.4rem/1.25 'Fraunces', Georgia, serif; color: var(--ink); margin: 2px 0 10px; }
 .app-card .source { margin: 12px 0 0 !important; }
 .cartes-points p + p { margin-top: 8px; }
+.note-pm { margin-top: 14px; max-width: 70ch; }
+.cartes-points + .note-pm { margin-top: 22px; }
 .cartes-points + .petit { margin-top: 18px; }
 
 /* ---------- Events ---------- */
