@@ -217,43 +217,13 @@ window.LGGratuit = (function () {
       a(el('p', {}, [el('a', { href: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + m[0] + ',' + m[1], target: '_blank', rel: 'noopener' }, tr('Voir la rue et ses panneaux', 'See the street and its signs')), tr(' (Street View, les images peuvent dater)', ' (Street View, images may be old)')]));
     }
 
-    /* Search. The address never leaves the browser. */
-    var MOTS = { street: 'st', avenue: 'ave', av: 'ave', road: 'rd', boulevard: 'blvd', drive: 'dr', crescent: 'cres', court: 'crt', ct: 'crt', place: 'pl', west: 'w', ouest: 'w', east: 'e', est: 'e', north: 'n', nord: 'n', south: 's', sud: 's', lane: 'ln', square: 'sq', terrace: 'ter', gardens: 'gdns', circle: 'crcl', parkway: 'pkwy', saint: 'st', rue: '' };
-    function simple(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).map(function (w) { return w in MOTS ? MOTS[w] : w; }).filter(Boolean).join(' '); }
-    function aller(la, lo, nom) { if (repere) map.removeLayer(repere); repere = L.circleMarker([la, lo], { radius: 8, color: '#fff', weight: 3, fillColor: '#1a1a1a', fillOpacity: 1, interactive: false }).addTo(map); choix = null; map.setView([la, lo], 16.5); panneau(); dit.textContent = nom; }
-    function rien() { dit.textContent = tr('Rien trouvé à Toronto. Essaie « 100 Queen St W », « Bloor et Christie » ou une station.', 'Nothing found in Toronto. Try “100 Queen St W”, “Bloor and Christie” or a station.'); }
-    function chercher(v) {
-      var m = simple(v.split(',')[0]).match(/^(\d+)[a-z]?\s+(.+)$/), coin = v.split(/\s*(?:\/|&|@|\bet\b|\band\b)\s*/i).map(simple).filter(Boolean);
-      dit.textContent = tr('Recherche…', 'Searching…');
-      if (m) {
-        return LG.charger('/data/gratuit/adr-' + m[2][0] + '.json').then(function (d) {
-          var r = Object.keys(d).filter(function (k) { return k === m[2]; })[0] || Object.keys(d).filter(function (k) { return k.indexOf(m[2]) === 0; }).sort(function (a, b) { return d[b].length - d[a].length; })[0];
-          if (!r) return rien();
-          var p = d[r].reduce(function (a, b) { return Math.abs(b[0] - m[1]) < Math.abs(a[0] - m[1]) ? b : a; });
-          aller(p[1], p[2], tr('Près du ', 'Near ') + p[0] + ' ' + r.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }));
-        });
-      }
-      return LG.charger('/data/transport.json').then(function (t) {
-        var n = LG.norme(v), s = coin.length < 2 && (t.stations.filter(function (x) { return LG.norme(x[0]) === n || LG.norme(x[0] + 'station') === n; })[0] || t.stations.filter(function (x) { return n.length > 3 && LG.norme(x[0]).indexOf(n) === 0; })[0]);
-        if (s) return aller(s[1], s[2], tr('Station ', 'Station ') + s[0]);
-        return LG.charger('/data/gratuit/adr-x.json').then(function (d) {
-          var c = coin.length > 1 ? coin : [simple(v)];
-          var k = Object.keys(d).filter(function (q) { var s = q.split(' / ').map(simple); return c.every(function (x) { var w = x.split(' '); return s.some(function (y) { var v = y.split(' '); return v[0] === w[0] && w.every(function (m) { return v.indexOf(m) > -1; }); }); }) && (c.length < 2 || s.length > 1); });
-          if (!k.length) return rien();
-          var p = d[k[c.length < 2 ? k.length >> 1 : 0]];
-          aller(p[0], p[1], c.length > 1 ? k[0].split(' / ').slice(0, 3).join(' / ') : v + tr('. Ajoute un numéro pour être plus précis.', '. Add a number to be more precise.'));
-        });
-      });
-    }
-    form.addEventListener('submit', function (e) { e.preventDefault(); if (champ.value.trim()) chercher(champ.value).catch(rien); });
-    function autour() {
-      if (!navigator.geolocation) { dit.textContent = tr('Ton appareil ne donne pas sa position.', 'Your device does not share its location.'); return; }
-      dit.textContent = tr('Je cherche ta position…', 'Finding your location…');
-      navigator.geolocation.getCurrentPosition(function (p) {
-        if (Math.abs(p.coords.latitude - 43.72) > 0.16 || Math.abs(p.coords.longitude + 79.38) > 0.28) { dit.textContent = tr('Tu n’es pas à Toronto en ce moment. Écris une adresse.', 'You are not in Toronto right now. Type an address.'); return; }
-        aller(p.coords.latitude, p.coords.longitude, tr('Autour de ta position. Elle reste sur ton appareil.', 'Around your location. It stays on your device.'));
-      }, function () { dit.textContent = tr('Position refusée ou introuvable. Écris une adresse.', 'Location refused or not found. Type an address.'); }, { enableHighAccuracy: true, timeout: 10000 });
-    }
+    /* Search (LG.trouver and LG.position are in lg-carte.js). The address never leaves the browser. */
+    function aller(p) { if (repere) map.removeLayer(repere); repere = LG.repere(map, p); choix = null; map.setView([p.la, p.lo], 16.5); panneau(); dit.textContent = p.nom; }
+    function rien() { dit.textContent = LG.rien(); }
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (!champ.value.trim()) return; dit.textContent = tr('Recherche…', 'Searching…'); LG.trouver(champ.value).then(function (p) { if (p) aller(p); else rien(); }).catch(rien); });
+    function autour() { dit.textContent = tr('Je cherche ta position…', 'Finding your location…'); LG.position().then(aller, function (m) { dit.textContent = m; }); }
+    // Other pages can open the map at a place: /stationnement#gratuit@43.6612,-79.4205
+    bloc.lgAller = function (la, lo) { aller({ la: la, lo: lo, nom: tr('Autour du parc choisi.', 'Around the park you picked.') }); };
 
     function moment() { var j = jour.value.split('-'); if (j.length !== 3) return; quand = new Date(+j[0], j[1] - 1, +j[2], Math.floor(heure.value / 4), heure.value % 4 * 15); sejour = +pendant.value; recalculer(); }
     [jour, heure, pendant].forEach(function (x) { x.addEventListener('change', moment); });
@@ -279,7 +249,9 @@ window.LGGratuit = (function () {
       if (c) c.invalidateSize();
     }
     barre.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { montrer(b.getAttribute('data-mode')); }); });
-    montrer((window.__ancre || location.hash) === '#gratuit' ? 'gratuit' : 'prix');
+    var ancre = window.__ancre || location.hash, lieu = ancre.match(/^#gratuit@(-?[\d.]+),(-?[\d.]+)$/);
+    montrer(/^#gratuit/.test(ancre) ? 'gratuit' : 'prix');
+    if (lieu) libre.lgAller(+lieu[1], +lieu[2]);
   }
   if (typeof document !== 'undefined') modes();
   return { etat: etat, duree: duree, active: active, modes: modes };

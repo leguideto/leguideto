@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>leGuideTO — Les parcs de Toronto</title>
+  <meta name="description" data-fr="Trouve un parc de Toronto avec des jeux, des toilettes ou un stationnement." data-en="Find a Toronto park with a playground, a washroom or parking." content="Trouve un parc de Toronto avec des jeux, des toilettes ou un stationnement." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/leaflet.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow" data-fr="En famille" data-en="With family">En famille</span>
+      <h1 data-fr="Trouver un parc" data-en="Find a park">Trouver un parc</h1>
+      <p data-fr="Des jeux pour les enfants, des toilettes, un stationnement : choisis, et la carte te montre où aller." data-en="A playground, a washroom, parking: pick what you need, and the map shows you where to go.">Des jeux pour les enfants, des toilettes, un stationnement : choisis, et la carte te montre où aller.</p>
+    </div>
+  </section>
+
+  <section class="section carte-section">
+    <div class="container">
+      <div id="parcs"></div>
+      <p class="petit" data-fr="Source : Ville de Toronto, <a href='https://open.toronto.ca/dataset/parks-and-recreation-facilities/' target='_blank' rel='noopener'>liste des parcs et des équipements</a>, données de novembre et décembre 2026. Un équipement peut être fermé ou en travaux : regarde la page du parc avant de partir. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto." data-en="Source: City of Toronto, <a href='https://open.toronto.ca/dataset/parks-and-recreation-facilities/' target='_blank' rel='noopener'>list of parks and amenities</a>, data from November and December 2026. An amenity can be closed or under construction: check the park page before you go. Contains information licensed under the Open Government Licence – Toronto.">Source : Ville de Toronto, <a href='https://open.toronto.ca/dataset/parks-and-recreation-facilities/' target='_blank' rel='noopener'>liste des parcs et des équipements</a>, données de novembre et décembre 2026. Un équipement peut être fermé ou en travaux : regarde la page du parc avant de partir. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto.</p>
+    </div>
+  </section>
+
+  <section class="section gray-bg">
+    <div class="container container-narrow prose">
+      <h2 style="margin-top:0" data-fr="Avant de partir" data-en="Before you go">Avant de partir</h2>
+      <ul>
+  <li data-fr="<strong>Toilettes l’hiver :</strong> plus de 50 restent ouvertes, tous les jours de 9 h à 20 h. Les autres rouvrent au printemps. En 2026, c’était au début de mai." data-en="<strong>Washrooms in winter:</strong> more than 50 stay open, every day from 9 a.m. to 8 p.m. The others reopen in spring. In 2026, that was in early May."><strong>Toilettes l’hiver :</strong> plus de 50 restent ouvertes, tous les jours de 9 h à 20 h. Les autres rouvrent au printemps. En 2026, c’était au début de mai.</li>
+  <li data-fr="<strong>Jeux d’eau :</strong> ils ouvrent quand il fait chaud. En 2026, la Ville en prévoyait plus de 140 à partir du 16 mai." data-en="<strong>Water play:</strong> it opens when the weather is warm. In 2026, the City expected more than 140 splash pads to open from May 16."><strong>Jeux d’eau :</strong> ils ouvrent quand il fait chaud. En 2026, la Ville en prévoyait plus de 140 à partir du 16 mai.</li>
+  <li data-fr="<strong>Voiture :</strong> le stationnement d’un parc peut être payant. Lis le panneau, ou regarde <a href='/stationnement#gratuit'>où c’est gratuit autour</a>." data-en="<strong>By car:</strong> a park lot may charge a fee. Read the sign, or see <a href='/stationnement#gratuit'>where it is free nearby</a>."><strong>Voiture :</strong> le stationnement d’un parc peut être payant. Lis le panneau, ou regarde <a href='/stationnement#gratuit'>où c’est gratuit autour</a>.</li>
+</ul>
+      <p class="source" data-fr="Source : <a href='https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/ice-snow-activities/' target='_blank' rel='noopener'>Ville de Toronto, activités d’hiver</a>, <a href='https://www.toronto.ca/news/city-of-toronto-opens-seasonal-park-washrooms-and-water-fountains/' target='_blank' rel='noopener'>ouverture de mai 2026</a>." data-en="Source: <a href='https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/ice-snow-activities/' target='_blank' rel='noopener'>City of Toronto, winter activities</a>, <a href='https://www.toronto.ca/news/city-of-toronto-opens-seasonal-park-washrooms-and-water-fountains/' target='_blank' rel='noopener'>May 2026 opening</a>.">Source : <a href='https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/ice-snow-activities/' target='_blank' rel='noopener'>Ville de Toronto, activités d’hiver</a>, <a href='https://www.toronto.ca/news/city-of-toronto-opens-seasonal-park-washrooms-and-water-fountains/' target='_blank' rel='noopener'>ouverture de mai 2026</a>.</p>
+      <p><a class="btn" href="https://www.toronto.ca/services-payments/venues-facilities-bookings/booking-city-facilities/washrooms-drinking-water-map/" target="_blank" rel="noopener" data-fr="Toilettes et eau potable : ce qui est ouvert" data-en="Washrooms and drinking water: what is open">Toilettes et eau potable : ce qui est ouvert</a></p>
+      <p class="petit" data-fr="Informations vérifiées le 25 décembre 2026." data-en="Information checked on December 25, 2026.">Informations vérifiées le 25 décembre 2026.</p>
+    </div>
+  </section>
+
+
+  <div id="site-footer"></div>
+  <script src="/js/main.js"></script>
+  <script src="/js/leaflet.js"></script>
+  <script src="/js/lg-carte.js"></script>
+  <script src="/js/parcs.js"></script>
+</body>
+</html>

@@ -140,8 +140,48 @@ window.LG = (function () {
     return { ajouter: function (rang, f) { sources.push({ rang: rang, f: f }); }, refaire: refaire };
   }
 
-  // Calls back when the visitor switches between French and English.
-  function surLangue(f) { new MutationObserver(f).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); }
+  /* ---------- Find a place in Toronto ----------
+     "100 Queen St W", "Bloor et Christie", "Kennedy". Uses the City's address points; nothing is sent anywhere. */
+  var MOTS = { street: 'st', avenue: 'ave', av: 'ave', road: 'rd', boulevard: 'blvd', drive: 'dr', crescent: 'cres', court: 'crt', ct: 'crt', place: 'pl', west: 'w', ouest: 'w', east: 'e', est: 'e', north: 'n', nord: 'n', south: 's', sud: 's', lane: 'ln', square: 'sq', terrace: 'ter', gardens: 'gdns', circle: 'crcl', parkway: 'pkwy', saint: 'st', rue: '' };
+  function simple(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).map(function (w) { return w in MOTS ? MOTS[w] : w; }).filter(Boolean).join(' '); }
+  function rien() { return tr('Rien trouvé à Toronto. Essaie « 100 Queen St W », « Bloor et Christie » ou une station.', 'Nothing found in Toronto. Try “100 Queen St W”, “Bloor and Christie” or a station.'); }
+  function trouver(v) {
+    var m = simple(v.split(',')[0]).match(/^(\d+)[a-z]?\s+(.+)$/), coin = v.split(/\s*(?:\/|&|@|\bet\b|\band\b)\s*/i).map(simple).filter(Boolean);
+    if (m) {
+      return charger('/data/gratuit/adr-' + m[2][0] + '.json').then(function (d) {
+        var r = d[m[2]] ? m[2] : Object.keys(d).filter(function (k) { return k.indexOf(m[2]) === 0; }).sort(function (a, b) { return d[b].length - d[a].length; })[0];
+        if (!r) return null;
+        var p = d[r].reduce(function (a, b) { return Math.abs(b[0] - m[1]) < Math.abs(a[0] - m[1]) ? b : a; });
+        return { la: p[1], lo: p[2], nom: tr('Près du ', 'Near ') + p[0] + ' ' + r.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) };
+      });
+    }
+    return charger('/data/transport.json').then(function (t) {
+      var n = norme(v), s = coin.length < 2 && (t.stations.filter(function (x) { return norme(x[0]) === n || norme(x[0] + 'station') === n; })[0] || t.stations.filter(function (x) { return n.length > 3 && norme(x[0]).indexOf(n) === 0; })[0]);
+      if (s) return { la: s[1], lo: s[2], nom: 'Station ' + s[0] };
+      return charger('/data/gratuit/adr-x.json').then(function (d) {
+        var c = coin.length > 1 ? coin : [simple(v)];
+        var k = Object.keys(d).filter(function (q) { var s = q.split(' / ').map(simple); return c.every(function (x) { var w = x.split(' '); return s.some(function (y) { var v = y.split(' '); return v[0] === w[0] && w.every(function (m) { return v.indexOf(m) > -1; }); }); }) && (c.length < 2 || s.length > 1); });
+        if (!k.length) return null;
+        var p = d[k[c.length < 2 ? k.length >> 1 : 0]];
+        return { la: p[0], lo: p[1], nom: c.length > 1 ? k[0].split(' / ').slice(0, 3).join(' / ') : v + tr('. Ajoute un numéro pour être plus précis.', '. Add a number to be more precise.') };
+      });
+    });
+  }
+  // Rejects with a sentence that can be shown to the visitor.
+  function position() {
+    return new Promise(function (ok, non) {
+      if (!navigator.geolocation) { non(tr('Ton appareil ne donne pas sa position. Écris une adresse.', 'Your device does not share its location. Type an address.')); return; }
+      navigator.geolocation.getCurrentPosition(function (p) {
+        var la = p.coords.latitude, lo = p.coords.longitude;
+        if (Math.abs(la - 43.72) > 0.16 || Math.abs(lo + 79.38) > 0.28) non(tr('Tu n’es pas à Toronto en ce moment. Écris une adresse.', 'You are not in Toronto right now. Type an address.'));
+        else ok({ la: la, lo: lo, nom: tr('Autour de ta position. Elle reste sur ton appareil.', 'Around your location. It stays on your device.') });
+      }, function () { non(tr('Position refusée ou introuvable. Écris une adresse.', 'Location refused or not found. Type an address.')); }, { enableHighAccuracy: true, timeout: 10000 });
+    });
+  }
+  function repere(map, p) { return L.circleMarker([p.la, p.lo], { radius: 8, color: '#fff', weight: 3, fillColor: '#1a1a1a', fillOpacity: 1, interactive: false }).addTo(map); }
 
-  return { en: en, tr: tr, norme: norme, charger: charger, dec: dec, el: el, carte: carte, court: court, surLangue: surLangue };
+  // Calls back when the visitor switches between French and English.
+  function surLangue(f) { var avant = en(); new MutationObserver(function () { if (en() !== avant) { avant = en(); f(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); }
+
+  return { en: en, tr: tr, norme: norme, charger: charger, dec: dec, el: el, carte: carte, court: court, surLangue: surLangue, trouver: trouver, position: position, repere: repere, rien: rien };
 })();

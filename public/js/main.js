@@ -27,6 +27,7 @@
     { href: '/toronto', fr: 'Quartiers', en: 'Neighbourhoods' },
     { href: '/transport', fr: 'Transport', en: 'Transit' },
     { href: '/stationnement', fr: 'Stationnement', en: 'Parking', menu: false },
+    { href: '/parcs', fr: 'Parcs', en: 'Parks', menu: false },
     { href: '/garderies', fr: 'Garderies', en: 'Child care' },
     { href: '/budget', fr: 'Budget', en: 'Budget' },
     { href: '/money', fr: 'Économies', en: 'Savings' },

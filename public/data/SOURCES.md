@@ -7,6 +7,7 @@
 | `gratuit/` | By-law rules for each side of each street (free, paid, permit, no parking), read December 24, 2026; addresses and intersections for the search | City of Toronto Open Data: Traffic and Parking By-law Schedules (Chapter 950), On-Street Permit Parking Areas, Address Points, Intersection File; By-law 253-2026. Placed on the map by ParkFreeTO |
 | `greenp.json` | Green P and TTC commuter lots, posted prices read on December 24, 2026 | parking.greenp.com, collected by ParkFreeTO |
 | `fond.json` | Land, lake and main streets | City of Toronto Open Data (Toronto Centreline) |
+| `parcs.json`, `parcs-formes.json` | 1,519 City parks, their amenities and outlines | City of Toronto Open Data: Parks and Recreation Facilities; Registered Programs and Drop In Courses Offering (facilities by location, December 3, 2026); Green Spaces (November 24, 2026) |
 | `services.json` | Organizations, French-language schools, colleges and universities, libraries | Organizations' websites; Ontario Ministry of Education 2024-2025; Toronto Public Library |
 | `carte-toronto.json` | Neighbourhoods, former municipalities, postal areas | City of Toronto Open Data; Statistics Canada 2021 |
 
