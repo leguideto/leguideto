@@ -25,6 +25,7 @@
   var map = LG.carte(div).setView([43.665, -79.4], 12), traits = L.layerGroup().addTo(map), points = L.layerGroup().addTo(map);
   map.createPane('parcs').style.zIndex = 450;
   map.attributionControl.addAttribution('Ville de Toronto, Green P');
+  bloc.lgCarte = map;
   var rendu = L.canvas({ tolerance: 7, padding: 0.3 }), renduParcs = L.svg({ pane: 'parcs', padding: 0.3 });
 
   function epais() { return Math.max(3, 3 + (map.getZoom() - 12) * 1.1); }

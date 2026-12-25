@@ -19,13 +19,18 @@
     <div class="container">
       <span class="eyebrow" data-fr="En voiture" data-en="By car">En voiture</span>
       <h1 data-fr="Se garer à Toronto" data-en="Parking in Toronto">Se garer à Toronto</h1>
-      <p data-fr="Le prix à l’heure, rue par rue, et les règles pour éviter une amende." data-en="The hourly price, street by street, and the rules to avoid a ticket.">Le prix à l’heure, rue par rue, et les règles pour éviter une amende.</p>
+      <p data-fr="Le prix à l’heure, rue par rue, et les endroits gratuits à l’heure que tu choisis." data-en="The hourly price, street by street, and where it is free at the time you pick.">Le prix à l’heure, rue par rue, et les endroits gratuits à l’heure que tu choisis.</p>
     </div>
   </section>
 
   <section class="section carte-section">
     <div class="container">
+      <div class="modes" id="modes" role="group" aria-label="Affichage / View">
+        <button type="button" data-mode="prix" aria-pressed="true" data-fr="Prix à l’heure" data-en="Hourly prices">Prix à l’heure</button>
+        <button type="button" data-mode="gratuit" aria-pressed="false" data-fr="Où c’est gratuit" data-en="Where it is free">Où c’est gratuit</button>
+      </div>
       <div id="stationnement"></div>
+      <div id="gratuit" hidden></div>
       <p class="petit" data-fr="Prix officiels : <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Code municipal de Toronto, chapitre 910</a> (règlement 253-2026). Mise en carte à partir du projet libre <a href='https://github.com/jincao1/parkfree-to' target='_blank' rel='noopener'>ParkFreeTO</a>. Stationnements Green P : relevé du 24 décembre 2026 sur <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>parking.greenp.com</a>. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto." data-en="Official prices: <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Toronto Municipal Code, Chapter 910</a> (By-law 253-2026). Mapped with the open-source project <a href='https://github.com/jincao1/parkfree-to' target='_blank' rel='noopener'>ParkFreeTO</a>. Green P lots: read on December 24, 2026 on <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>parking.greenp.com</a>. Contains information licensed under the Open Government Licence – Toronto.">Prix officiels : <a href='https://www.toronto.ca/legdocs/municode/1184_910_1.pdf' target='_blank' rel='noopener'>Code municipal de Toronto, chapitre 910</a> (règlement 253-2026). Mise en carte à partir du projet libre <a href='https://github.com/jincao1/parkfree-to' target='_blank' rel='noopener'>ParkFreeTO</a>. Stationnements Green P : relevé du 24 décembre 2026 sur <a href='https://parking.greenp.com/find-parking/' target='_blank' rel='noopener'>parking.greenp.com</a>. Contient de l’information visée par la Licence du gouvernement ouvert de Toronto.</p>
     </div>
   </section>
@@ -64,5 +69,6 @@
   <script src="/js/leaflet.js"></script>
   <script src="/js/lg-carte.js"></script>
   <script src="/js/stationnement.js"></script>
+  <script src="/js/gratuit.js"></script>
 </body>
 </html>

@@ -595,6 +595,25 @@ td { font-size: 0.98rem; }
 .lg-nom.lg-num { color: #fff; border-radius: 999px; font-weight: 700; text-shadow: none; box-shadow: 0 0 0 1.5px #fff; }
 .leaflet-popup-content { font-family: 'DM Sans', sans-serif; font-size: 15px; }
 .rond { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
+#stationnement[hidden], #gratuit[hidden] { display: none; }
+.modes { display: inline-flex; background: var(--gray); border-radius: 999px; padding: 5px; margin-bottom: 26px; max-width: 100%; }
+.modes button { border: 0; background: none; border-radius: 999px; padding: 12px 24px; font: 700 1rem 'DM Sans', sans-serif; color: var(--ink); cursor: pointer; }
+.modes button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.modes button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.moment { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+.moment label { display: block; font-weight: 700; font-size: 0.93rem; margin-bottom: 5px; }
+.moment input, .moment select { font: 500 1rem 'DM Sans', sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; min-height: 46px; }
+.moment input:focus, .moment select:focus { outline: none; border-color: var(--ink); }
+#gratuit .moment .lien, #gratuit > .lien { background: none; border: 0; padding: 11px 0; font: 700 1rem 'DM Sans', sans-serif; color: var(--red-dark); cursor: pointer; }
+#gratuit .carte-form { margin-bottom: 0; }
+#gratuit .couches { margin-top: 6px; }
+.carte-cadre2 { position: relative; }
+.carte-avis { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 5; background: var(--ink); color: #fff; border-radius: 999px; padding: 9px 18px; font-weight: 600; white-space: nowrap; margin: 0; }
+.carte-avis[hidden] { display: none; }
+.verdict { font: 600 1.6rem/1.2 'Fraunces', Georgia, serif; margin: 10px 0 6px !important; }
+.carte-panneau .horaire { list-style: none; margin-left: 0; }
+.horaire li { display: flex; gap: 10px; align-items: baseline; }
+.carte-panneau .avis { background: #fff6df; border-radius: 12px; padding: 12px 16px; font-size: 0.95rem; }
 .couche-btn { display: inline-flex; align-items: center; gap: 8px; }
 .rond.vide { width: 13px; height: 13px; border: 3px solid; background: #fff; }
 #carte-subway { margin-top: 18px; }
