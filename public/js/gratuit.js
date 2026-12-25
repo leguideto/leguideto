@@ -84,13 +84,13 @@ window.LGGratuit = (function () {
     }
     quand = maintenant();
 
-    var jour = el('input', { type: 'date', id: 'g-jour' }), heure = el('select', { id: 'g-heure' }), pendant = el('select', { id: 'g-duree' });
-    var lj = el('label', { 'for': 'g-jour' }), lh = el('label', { 'for': 'g-heure' }), ld = el('label', { 'for': 'g-duree' }), btnMaint = el('button', { type: 'button', 'class': 'lien', clic: function () { quand = maintenant(); remplir(); recalculer(); } });
+    var jour = el('input', { type: 'date', id: 'g-jour' }), heure = el('select', { id: 'g-heure' }), pendant = el('select', { id: 'g-duree' }), quartier = el('select', { id: 'g-quartier' }), quartiers = {};
+    var lj = el('label', { 'for': 'g-jour' }), lh = el('label', { 'for': 'g-heure' }), ld = el('label', { 'for': 'g-duree' }), lq = el('label', { 'for': 'g-quartier' }), btnMaint = el('button', { type: 'button', 'class': 'lien', clic: function () { quand = maintenant(); remplir(); recalculer(); } });
     var champ = el('input', { type: 'text', maxlength: 60, 'aria-label': 'Adresse / Address' }), form = el('form', { 'class': 'carte-form', autocomplete: 'off' }, [champ, el('button', { type: 'submit', 'class': 'btn' }, '')]);
     var pres = el('button', { type: 'button', 'class': 'lien', clic: autour }), dit = el('p', { 'class': 'carte-reponse', role: 'status', 'aria-live': 'polite' });
     var boutons = el('div', { 'class': 'couches', role: 'group', 'aria-label': 'Légende / Legend' });
     var div = el('div', { 'class': 'lg-carte', role: 'application', 'aria-label': 'Carte du stationnement gratuit / Free parking map' }), avis = el('p', { 'class': 'carte-avis', hidden: 'hidden' }), pan = el('div', { 'class': 'carte-panneau', 'aria-live': 'polite' });
-    [el('div', { 'class': 'moment' }, [el('div', {}, [lj, jour]), el('div', {}, [lh, heure]), el('div', {}, [ld, pendant]), btnMaint]), form, pres, dit, boutons,
+    [el('div', { 'class': 'moment' }, [el('div', { 'class': 'moment-quartier' }, [lq, quartier]), el('div', {}, [lj, jour]), el('div', {}, [lh, heure]), el('div', {}, [ld, pendant]), btnMaint]), form, pres, dit, boutons,
       el('div', { 'class': 'carte-grille' }, [el('div', { 'class': 'carte-gauche carte-cadre2' }, [div, avis]), pan])].forEach(function (x) { bloc.appendChild(x); });
     var map = LG.carte(div).setView([43.6612, -79.4205], 15.5);
     map.attributionControl.addAttribution('Ville de Toronto');
@@ -116,6 +116,11 @@ window.LGGratuit = (function () {
       heure.innerHTML = ''; pendant.innerHTML = '';
       for (var i = 0; i < 96; i++) heure.appendChild(el('option', { value: i, selected: i === quand.getHours() * 4 + quand.getMinutes() / 15 }, heureTexte(new Date(2026, 0, 1, 0, i * 15))));
       [15, 30, 60, 120, 180].forEach(function (m) { pendant.appendChild(el('option', { value: m, selected: m === sejour }, dureeTexte(m))); });
+      var q = quartier.value;
+      quartier.innerHTML = '';
+      quartier.appendChild(el('option', { value: '' }, tr('Choisis un quartier', 'Pick a neighbourhood')));
+      Object.keys(quartiers).forEach(function (n) { quartier.appendChild(el('option', { value: n, selected: n === q }, n)); });
+      lq.textContent = tr('Quartier', 'Neighbourhood');
       lj.textContent = tr('Jour', 'Day'); lh.textContent = tr('Arrivée', 'Arrival'); ld.textContent = tr('Pendant', 'For'); btnMaint.textContent = tr('Maintenant', 'Now');
       champ.placeholder = tr('Adresse, coin de rue ou station', 'Address, corner or station'); form.lastChild.textContent = tr('Chercher', 'Search'); pres.textContent = tr('Autour de ma position', 'Around my location');
       avis.textContent = tr('Zoome pour voir les rues.', 'Zoom in to see the streets.');
@@ -220,8 +225,15 @@ window.LGGratuit = (function () {
     /* Search (LG.trouver and LG.position are in lg-carte.js). The address never leaves the browser. */
     function aller(p) { if (repere) map.removeLayer(repere); repere = LG.repere(map, p); choix = null; map.setView([p.la, p.lo], 16.5); panneau(); dit.textContent = p.nom; }
     function rien() { dit.textContent = LG.rien(); }
-    form.addEventListener('submit', function (e) { e.preventDefault(); if (!champ.value.trim()) return; dit.textContent = tr('Recherche…', 'Searching…'); LG.trouver(champ.value).then(function (p) { if (p) aller(p); else rien(); }).catch(rien); });
-    function autour() { dit.textContent = tr('Je cherche ta position…', 'Finding your location…'); LG.position().then(aller, function (m) { dit.textContent = m; }); }
+    function allerQuartier(n) {
+      if (!quartiers[n]) return;
+      if (repere) { map.removeLayer(repere); repere = null; }
+      quartier.value = n; choix = null; map.setView(quartiers[n], 15.5); panneau();
+      dit.textContent = n + tr('. Déplace la carte pour voir les rues autour.', '. Move the map to see the streets around.');
+    }
+    quartier.addEventListener('change', function () { allerQuartier(quartier.value); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (!champ.value.trim()) return; var v = LG.norme(champ.value), q = v.length > 3 && !/\d/.test(v) && (Object.keys(quartiers).filter(function (n) { return LG.norme(n) === v; })[0]); if (q) { allerQuartier(q); return; } quartier.value = ''; dit.textContent = tr('Recherche…', 'Searching…'); LG.trouver(champ.value).then(function (p) { if (p) aller(p); else rien(); }).catch(rien); });
+    function autour() { quartier.value = ''; dit.textContent = tr('Je cherche ta position…', 'Finding your location…'); LG.position().then(aller, function (m) { dit.textContent = m; }); }
     // Other pages can open the map at a place: /stationnement#gratuit@43.6612,-79.4205
     bloc.lgAller = function (la, lo) { aller({ la: la, lo: lo, nom: tr('Autour du parc choisi.', 'Around the park you picked.') }); };
 
@@ -229,6 +241,7 @@ window.LGGratuit = (function () {
     [jour, heure, pendant].forEach(function (x) { x.addEventListener('change', moment); });
     map.on('moveend zoomend resize', function () { besoin(); dessiner(); });
     map.on('click', function (e) { choix = plusProche(e.containerPoint); dessiner(); panneau(); });
+    LG.charger('/data/gratuit/quartiers.json').then(function (d) { quartiers = d; remplir(); }).catch(function () { quartier.parentNode.hidden = true; });
     LG.charger('/data/gratuit/index.json').then(function (d) { liste = d.t; besoin(); }).catch(function () { pan.textContent = tr('La carte n’est pas disponible pour le moment.', 'The map is not available right now.'); });
     remplir(); panneau();
     LG.surLangue(function () { if (document.contains(bloc)) { remplir(); panneau(); dit.textContent = ''; } });
