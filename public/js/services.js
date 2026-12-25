@@ -12,7 +12,7 @@
   var CAT = [
     { k: 'aide', fr: 'Nouveaux arrivants', en: 'Newcomers', c: '#d3202c' }, { k: 'emploi', fr: 'Emploi', en: 'Employment', c: '#e07b00' },
     { k: 'famille', fr: 'Familles', en: 'Families', c: '#d9488f' }, { k: 'ecole', fr: 'Écoles en français', en: 'French-language schools', c: '#2272c3' },
-    { k: 'etudes', fr: 'Collège', en: 'College', c: '#0c8a8a' }, { k: 'culture', fr: 'Culture', en: 'Culture', c: '#8a5bd1' }, { k: 'biblio', fr: 'Bibliothèques', en: 'Libraries', c: '#1f8a4c' }
+    { k: 'etudes', fr: 'Collège et université', en: 'College and university', c: '#0c8a8a' }, { k: 'culture', fr: 'Culture', en: 'Culture', c: '#8a5bd1' }, { k: 'biblio', fr: 'Bibliothèques', en: 'Libraries', c: '#1f8a4c' }
   ], PAR = {};
   CAT.forEach(function (c) { PAR[c.k] = c; });
   var D = null, filtre = null, choix = null;
@@ -32,7 +32,7 @@
   }
   function fiche(s) {
     return [el('span', { 'class': 'etiquette', style: 'color:' + PAR[s.c].c }, tr(PAR[s.c].fr, PAR[s.c].en)), el('h3', {}, s.n), el('p', {}, tr(s.f, s.e)), el('p', {}, s.a),
-      s.t ? el('p', {}, el('a', { href: 'tel:+1' + s.t.replace(/-/g, '') }, s.t)) : null,
+      s.t ? el('p', {}, el('a', { href: 'tel:+' + (s.t[1] === '-' ? '' : '1') + s.t.replace(/-/g, '') }, s.t)) : null,
       el('p', {}, el('a', { href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((s.c === 'ecole' ? 'École ' : '') + s.n + ', ' + s.a + ', Toronto'), target: '_blank', rel: 'noopener' }, tr('Itinéraire', 'Directions'))),
       el('p', {}, el('a', { href: s.w, target: '_blank', rel: 'noopener' }, tr('Site web', 'Website'))),
       el('button', { type: 'button', 'class': 'lien', clic: function () { choisir(null); } }, tr('Voir toute la liste', 'See the whole list'))];

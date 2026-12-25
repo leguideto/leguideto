@@ -6,7 +6,7 @@
 | `stationnement.json` | Price, hours and maximum stay of paid street parking | Toronto Municipal Code, Chapter 910, Schedule 1 (By-law 253-2026), placed on the map by ParkFreeTO |
 | `greenp.json` | Green P and TTC commuter lots, posted prices read on December 24, 2026 | parking.greenp.com, collected by ParkFreeTO |
 | `fond.json` | Land, lake and main streets | City of Toronto Open Data (Toronto Centreline) |
-| `services.json` | Organizations, French-language schools, libraries | Organizations' websites; Ontario Ministry of Education 2024-2025; Toronto Public Library |
+| `services.json` | Organizations, French-language schools, colleges and universities, libraries | Organizations' websites; Ontario Ministry of Education 2024-2025; Toronto Public Library |
 | `carte-toronto.json` | Neighbourhoods, former municipalities, postal areas | City of Toronto Open Data; Statistics Canada 2021 |
 
 Contains information licensed under the Open Government Licence – Toronto and the Open Government Licence – Ontario.
