@@ -214,6 +214,7 @@ window.LGGratuit = (function () {
       a(el('p', { 'class': 'avis' }, tr('Lu dans les règlements de la Ville. Une entrée de garage, des travaux ou la neige peuvent changer la règle : le panneau a toujours raison.', 'Read in City by-laws. A driveway, roadwork or snow can change the rule: the sign is always right.')));
       var m = choix.p[choix.p.length >> 1];
       a(el('p', {}, el('a', { href: 'https://www.google.com/maps/dir/?api=1&destination=' + m[0] + ',' + m[1], target: '_blank', rel: 'noopener' }, tr('Itinéraire', 'Directions'))));
+      a(el('p', {}, [el('a', { href: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + m[0] + ',' + m[1], target: '_blank', rel: 'noopener' }, tr('Voir la rue et ses panneaux', 'See the street and its signs')), tr(' (Street View, les images peuvent dater)', ' (Street View, images may be old)')]));
     }
 
     /* Search. The address never leaves the browser. */
