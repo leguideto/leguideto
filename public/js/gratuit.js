@@ -254,9 +254,9 @@ window.LGGratuit = (function () {
     if (lieu) libre.lgAller(+lieu[1], +lieu[2]);
     // A link to the free view lands on the two buttons, so the day and time are in sight.
     if (/^#gratuit/.test(ancre)) {
-      var haut = function () { barre.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      var haut = function () { window.scrollTo({ top: barre.getBoundingClientRect().top + window.pageYOffset - 100, behavior: 'instant' }); };
       haut();
-      if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(haut, 60); });
+      if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(haut, 60); setTimeout(haut, 400); });
     }
   }
   if (typeof document !== 'undefined') modes();
