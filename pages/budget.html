@@ -46,29 +46,29 @@
               <option value="br2" data-fr="2 chambres (3 069 $)" data-en="2 bedrooms ($3,069)">2 chambres (3 069 $)</option>
               <option value="custom" data-fr="Autre : entre ton loyer" data-en="Other: enter your rent">Autre : entre ton loyer</option>
             </select>
-            <input type="number" id="calc-housing-custom" class="calc-custom hidden" min="0" step="10" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
+            <input type="number" id="calc-housing-custom" class="calc-custom hidden" min="0" step="10" data-fr="Ton montant" data-en="Enter your amount" placeholder="Ton montant" />
           </div>
 
           <div class="calc-field">
             <label for="calc-transport" data-fr="Transport" data-en="Transport">Transport</label>
             <select id="calc-transport">
               <option value="ttc" selected data-fr="TTC (environ 155 $/mois au maximum)" data-en="TTC (about $155/mo at most)">TTC (environ 155 $/mois au maximum)</option>
-              <option value="car" data-fr="Voiture (~$800/mois)" data-en="Car (~$800/mo)">Voiture (~$800/mois)</option>
+              <option value="car" data-fr="Voiture (environ 800 $/mois)" data-en="Car (~$800/mo)">Voiture (environ 800 $/mois)</option>
               <option value="both" data-fr="Les deux" data-en="Both">Les deux</option>
               <option value="custom" data-fr="Personnalisé" data-en="Custom">Personnalisé</option>
             </select>
-            <input type="number" id="calc-transport-custom" class="calc-custom hidden" min="0" step="10" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
+            <input type="number" id="calc-transport-custom" class="calc-custom hidden" min="0" step="10" data-fr="Ton montant" data-en="Enter your amount" placeholder="Ton montant" />
           </div>
 
           <div class="calc-field">
             <label for="calc-groceries" data-fr="Épicerie" data-en="Groceries">Épicerie</label>
             <select id="calc-groceries">
-              <option value="budget" data-fr="Budget (~$400)" data-en="Budget (~$400)">Budget (~$400)</option>
-              <option value="mid" selected data-fr="Moyen (~$722)" data-en="Average (~$722)">Moyen (~$722)</option>
-              <option value="premium" data-fr="Premium (~$1,000)" data-en="Premium (~$1,000)">Premium (~$1,000)</option>
+              <option value="budget" data-fr="Petit budget (environ 400 $)" data-en="Budget (~$400)">Petit budget (environ 400 $)</option>
+              <option value="mid" selected data-fr="Moyen (environ 722 $)" data-en="Average (~$722)">Moyen (environ 722 $)</option>
+              <option value="premium" data-fr="Plus large (environ 1 000 $)" data-en="Premium (~$1,000)">Plus large (environ 1 000 $)</option>
               <option value="custom" data-fr="Personnalisé" data-en="Custom">Personnalisé</option>
             </select>
-            <input type="number" id="calc-groceries-custom" class="calc-custom hidden" min="0" step="10" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
+            <input type="number" id="calc-groceries-custom" class="calc-custom hidden" min="0" step="10" data-fr="Ton montant" data-en="Enter your amount" placeholder="Ton montant" />
           </div>
 
           <div class="calc-field">
@@ -78,22 +78,22 @@
               <option value="yes" data-fr="Oui (460 $/mois au maximum)" data-en="Yes ($460/month at most)">Oui (460 $/mois au maximum)</option>
               <option value="custom" data-fr="Personnalisé" data-en="Custom">Personnalisé</option>
             </select>
-            <input type="number" id="calc-childcare-custom" class="calc-custom hidden" min="0" step="10" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
+            <input type="number" id="calc-childcare-custom" class="calc-custom hidden" min="0" step="10" data-fr="Ton montant" data-en="Enter your amount" placeholder="Ton montant" />
           </div>
 
           <div class="calc-field">
             <label for="calc-hydro" data-fr="💡 Hydro / Électricité ($)" data-en="💡 Hydro / Electricity ($)">💡 Hydro / Électricité ($)</label>
-            <input type="number" id="calc-hydro" min="0" step="5" value="145" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
+            <input type="number" id="calc-hydro" min="0" step="5" value="145" data-fr="Ton montant" data-en="Enter your amount" placeholder="Ton montant" />
           </div>
 
           <div class="calc-field">
             <label for="calc-phone" data-fr="📱 Téléphone ($)" data-en="📱 Phone ($)">📱 Téléphone ($)</label>
-            <input type="number" id="calc-phone" min="0" step="5" value="55" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
+            <input type="number" id="calc-phone" min="0" step="5" value="55" data-fr="Ton montant" data-en="Enter your amount" placeholder="Ton montant" />
           </div>
 
           <div class="calc-field">
             <label for="calc-internet" data-fr="🌐 Internet ($)" data-en="🌐 Internet ($)">🌐 Internet ($)</label>
-            <input type="number" id="calc-internet" min="0" step="5" value="60" data-fr="Entrez votre montant" data-en="Enter your amount" placeholder="Entrez votre montant" />
+            <input type="number" id="calc-internet" min="0" step="5" value="60" data-fr="Ton montant" data-en="Enter your amount" placeholder="Ton montant" />
           </div>
         </form>
         <p class="muted" style="font-size:0.85rem;margin-top:14px" data-fr="Les montants sont des estimations : remplace-les par les tiens. L’épicerie change selon la taille du ménage. Repère officiel : à Toronto, un panier d’aliments nutritifs coûte 1 242 $ par mois en 2026 pour deux adultes et deux enfants de 8 et 14 ans. <a href='https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/nutrition-food-basket/' target='_blank' rel='noopener'>Source : Ville de Toronto</a>." data-en="These amounts are estimates: replace them with your own. Groceries change with household size. Official benchmark: in Toronto, a basket of nutritious food costs $1,242 a month in 2026 for two adults and two children aged 8 and 14. <a href='https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/nutrition-food-basket/' target='_blank' rel='noopener'>Source: City of Toronto</a>.">Les montants sont des estimations : remplace-les par les tiens. L’épicerie change selon la taille du ménage. Repère officiel : à Toronto, un panier d’aliments nutritifs coûte 1 242 $ par mois en 2026 pour deux adultes et deux enfants de 8 et 14 ans. <a href='https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/nutrition-food-basket/' target='_blank' rel='noopener'>Source : Ville de Toronto</a>.</p>
@@ -159,10 +159,10 @@
       <div class="tip" style="margin-top:40px">
         <h4 data-fr="💡 Quelques pistes pour réduire tes dépenses" data-en="💡 Tips to reduce your expenses">💡 Quelques pistes pour réduire tes dépenses</h4>
         <ul style="margin:8px 0 0 20px">
-          <li data-fr="Comparez les forfaits mobiles avant de vous engager — les offres varient selon les fournisseurs et les périodes." data-en="Compare phone plans before committing — offers vary by provider and time of year.">Comparez les forfaits mobiles avant de vous engager — les offres varient selon les fournisseurs et les périodes.</li>
-          <li data-fr="Si une offre ailleurs vous intéresse, contactez votre fournisseur actuel — il peut s'aligner." data-en="If an offer elsewhere appeals to you, contact your current provider — they may match it.">Si une offre ailleurs vous intéresse, contactez votre fournisseur actuel — il peut s'aligner.</li>
-          <li data-fr="Des applications de réduction sur l'épicerie existent — renseignez-vous et comparez." data-en="Grocery discount apps exist — look into them and compare.">Des applications de réduction sur l'épicerie existent — renseignez-vous et comparez.</li>
-          <li data-fr="Certaines banques offrent des forfaits sans frais pour nouveaux arrivants — comparez avant d'ouvrir un compte." data-en="Some banks offer no-fee newcomer packages — compare before opening an account.">Certaines banques offrent des forfaits sans frais pour nouveaux arrivants — comparez avant d'ouvrir un compte.</li>
+          <li data-fr="Compare les forfaits de téléphone avant de t'engager : les offres changent selon le fournisseur et la période." data-en="Compare phone plans before committing — offers vary by provider and time of year.">Compare les forfaits de téléphone avant de t'engager : les offres changent selon le fournisseur et la période.</li>
+          <li data-fr="Si tu vois une meilleure offre ailleurs, parles-en à ton fournisseur : il peut s'aligner." data-en="If an offer elsewhere appeals to you, contact your current provider — they may match it.">Si tu vois une meilleure offre ailleurs, parles-en à ton fournisseur : il peut s'aligner.</li>
+          <li data-fr="Il existe des applis de réduction pour l'épicerie : essaie-les et compare." data-en="Grocery discount apps exist — look into them and compare.">Il existe des applis de réduction pour l'épicerie : essaie-les et compare.</li>
+          <li data-fr="Certaines banques ont des forfaits sans frais pour les nouveaux arrivants : compare avant d'ouvrir un compte." data-en="Some banks offer no-fee newcomer packages — compare before opening an account.">Certaines banques ont des forfaits sans frais pour les nouveaux arrivants : compare avant d'ouvrir un compte.</li>
           <li data-fr="La bibliothèque publique de Toronto offre des ressources gratuites qui peuvent réduire certaines dépenses." data-en="The Toronto Public Library offers free resources that can cut some expenses.">La bibliothèque publique de Toronto offre des ressources gratuites qui peuvent réduire certaines dépenses.</li>
         </ul>
         <p style="margin-top:14px"><a href="/money" data-fr="Voir toutes nos ressources d'économie →" data-en="See all our saving resources →">Voir toutes nos ressources d'économie →</a></p>

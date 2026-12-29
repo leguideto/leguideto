@@ -63,7 +63,7 @@
       btn.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
     });
   }
-  function setLang(lang) { saveLang(lang); applyLang(lang); }
+  function setLang(lang) { saveLang(lang); applyLang(lang); document.dispatchEvent(new Event('langue')); }
   function toggleLang() { setLang(getLang() === 'fr' ? 'en' : 'fr'); }
 
   /* ---------- Header / footer injection ---------- */
@@ -132,7 +132,7 @@
         '<div class="footer-grid">' +
           '<div>' +
             '<div class="footer-brand"><span class="brand-le">leGuide</span><span class="brand-to">TO</span></div><div class="footer-social"><a href="https://www.instagram.com/leguideto/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> @leguideto</a></div>' +
-            '<p data-fr="Le guide pratique des francophones qui s\'installent dans le Grand Toronto. Économisez du temps, de l\'argent et du stress." data-en="The practical guide for French-speakers settling in the Greater Toronto Area. Save time, money and stress.">Le guide pratique des francophones qui s\'installent dans le Grand Toronto.</p>' +
+            '<p data-fr="Le guide pratique des francophones qui s\'installent dans le Grand Toronto. Gagne du temps, économise de l\'argent et évite du stress." data-en="The practical guide for French-speakers settling in the Greater Toronto Area. Save time, money and stress.">Le guide pratique des francophones qui s\'installent dans le Grand Toronto.</p>' +
           '</div>' +
           '<div><h4 data-fr="Explorer" data-en="Explore">Explorer</h4>' + col(explore) + '</div>' +
           '<div><h4 data-fr="Plus" data-en="More">Plus</h4>' + col(more) + '</div>' +
@@ -150,12 +150,12 @@
   function newsletterMarkup(compact) {
     return '' +
       '<div class="newsletter' + (compact ? ' compact' : '') + '">' +
-        '<h2 data-fr="Restez informé" data-en="Stay informed">Restez informé</h2>' +
-        '<p data-fr="Recevez nos guides et conseils directement dans votre boîte mail." data-en="Get our guides and tips delivered to your inbox.">Recevez nos guides et conseils directement dans votre boîte mail.</p>' +
+        '<h2 data-fr="Reçois l\'infolettre" data-en="Get the newsletter">Reçois l\'infolettre</h2>' +
+        '<p data-fr="Des sorties en français et des astuces pour vivre à Toronto. C\'est gratuit, et tu peux arrêter quand tu veux." data-en="Events in French and tips for living in Toronto. Free, and you can stop anytime.">Des sorties en français et des astuces pour vivre à Toronto. C\'est gratuit, et tu peux arrêter quand tu veux.</p>' +
         '<form class="newsletter-form" novalidate>' +
           '<input type="text" name="firstname" required data-fr="Prénom" data-en="First name" placeholder="Prénom" aria-label="First name" />' +
           '<input type="email" name="email" required data-fr="Adresse courriel" data-en="Email address" placeholder="Adresse courriel" aria-label="Email" />' +
-          '<button type="submit" class="btn" data-fr="S\'abonner" data-en="Subscribe">S\'abonner</button>' +
+          '<button type="submit" class="btn" data-fr="Je m\'inscris" data-en="Sign me up">Je m\'inscris</button>' +
         '</form>' +
         '<p class="newsletter-status" role="status" aria-live="polite"></p>' +
       '</div>';
@@ -293,7 +293,11 @@
     { key: 'misc', fr: 'Divers', en: 'Miscellaneous', min: 0, max: 600, def: 200, step: 10, color: '#8b949e', presets: [] }
   ];
 
-  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
+  function fmt(n) {
+    return getLang() === 'fr'
+      ? String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0$'
+      : '$' + Math.round(n).toLocaleString('en-CA');
+  }
 
   function initBudget() {
     var wrap = document.getElementById('budget-sliders');
@@ -554,6 +558,7 @@
       c.addEventListener('change', recalc);
       c.addEventListener('input', recalc);
     });
+    document.addEventListener('langue', recalc);
     recalc();
   }
 
