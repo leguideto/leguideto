@@ -185,7 +185,7 @@
         // Inscription dans Brevo (formulaire « Site leGuideTO »). On lit la vraie réponse.
         var data = new FormData();
         data.append('EMAIL', email);
-        data.append('FIRSTNAME', first);
+        if (first) data.append('FIRSTNAME', first);
         data.append('email_address_check', '');
         data.append('locale', lang === 'fr' ? 'fr' : 'en');
         fetch(NEWSLETTER_URL, { method: 'POST', body: data })
