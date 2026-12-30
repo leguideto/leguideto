@@ -153,7 +153,7 @@
         '<h2 data-fr="Reçois l\'infolettre" data-en="Get the newsletter">Reçois l\'infolettre</h2>' +
         '<p data-fr="Des sorties en français et des astuces pour vivre à Toronto. C\'est gratuit, et tu peux arrêter quand tu veux." data-en="Events in French and tips for living in Toronto. Free, and you can stop anytime.">Des sorties en français et des astuces pour vivre à Toronto. C\'est gratuit, et tu peux arrêter quand tu veux.</p>' +
         '<form class="newsletter-form" novalidate>' +
-          '<input type="text" name="firstname" required data-fr="Prénom" data-en="First name" placeholder="Prénom" aria-label="First name" />' +
+          '<input type="text" name="firstname" data-fr="Prénom (facultatif)" data-en="First name (optional)" placeholder="Prénom (facultatif)" aria-label="First name" />' +
           '<input type="email" name="email" required data-fr="Adresse courriel" data-en="Email address" placeholder="Adresse courriel" aria-label="Email" />' +
           '<button type="submit" class="btn" data-fr="Je m\'inscris" data-en="Sign me up">Je m\'inscris</button>' +
         '</form>' +
@@ -162,6 +162,7 @@
   }
 
   /* ---------- Newsletter behaviour ---------- */
+  var NEWSLETTER_URL = 'https://e400b9a0.sibforms.com/serve/MUIFAECz3rNNCz3TvQ7Yu7LTuxeobEll6YV-PhTI7reBYT1jHkI6Htv20QjnZxvHKHbeqCuYj_laEGjNdH6dvr5JMP1g3ldeyRjYSnJVMeSX_2cZnOE_liBNR91tUQPNBbzteGzoBbmBMYmASzVS0pCCQbrzZpQbaCZHs03BH1Dy5X--UV5Pianov0KAxmdN2oZhEzjogPseDEE3lw==?isAjax=1';
   function initNewsletter() {
     document.querySelectorAll('.newsletter-form').forEach(function (form) {
       form.addEventListener('submit', function (e) {
@@ -170,14 +171,39 @@
         var lang = getLang();
         var email = form.email.value.trim();
         var first = form.firstname.value.trim();
-        if (!email || !first) {
-          if (status) {
-            status.style.color = 'var(--red)';
-            status.textContent = lang === 'fr' ? 'Remplis ton prénom et ton courriel.' : 'Please enter your first name and email.';
-          }
+        function say(ok, fr, en) {
+          if (!status) return;
+          status.style.color = ok ? '#2a9d4a' : 'var(--red)';
+          status.textContent = lang === 'fr' ? fr : en;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          say(false, 'Vérifie ton adresse courriel.', 'Please check your email address.');
           return;
         }
-        var formData = new FormData(); formData.append("EMAIL", email); formData.append("FNAME", first); formData.append("b_5bf69d758332e602c49d7fe89_e91929c925", ""); fetch("https://leguideto.us1.list-manage.com/subscribe/post?u=5bf69d758332e602c49d7fe89&id=e91929c925&f_id=004676e0f0", { method: "POST", mode: "no-cors", body: formData }).then(function(){ form.reset(); if(status){ status.style.color = "#2a9d4a"; status.textContent = lang === "fr" ? "Merci " + first + " ! Tu es bien inscrit·e. ✅" : "Thanks " + first + "! You are subscribed. ✅"; } }).catch(function(){ if(status){ status.style.color = "var(--red)"; status.textContent = lang === "fr" ? "L'inscription n'a pas fonctionné. Vérifie ta connexion et réessaie." : "Sign-up did not work. Check your connection and try again."; } });
+        var button = form.querySelector('button');
+        button.disabled = true;
+        // Inscription dans Brevo (formulaire « Site leGuideTO »). On lit la vraie réponse.
+        var data = new FormData();
+        data.append('EMAIL', email);
+        data.append('FIRSTNAME', first);
+        data.append('email_address_check', '');
+        data.append('locale', lang === 'fr' ? 'fr' : 'en');
+        fetch(NEWSLETTER_URL, { method: 'POST', body: data })
+          .then(function (r) { return r.json(); })
+          .then(function (r) {
+            if (r && r.success) {
+              form.reset();
+              say(true, 'Merci' + (first ? ' ' + first : '') + ' ! Tu es bien inscrit·e. ✅', 'Thanks' + (first ? ' ' + first : '') + '! You are subscribed. ✅');
+            } else if (r && r.errors && r.errors.EMAIL) {
+              say(false, 'Vérifie ton adresse courriel.', 'Please check your email address.');
+            } else {
+              say(false, "L'inscription n'a pas fonctionné. Réessaie dans un moment.", 'Sign-up did not work. Please try again in a moment.');
+            }
+          })
+          .catch(function () {
+            say(false, "L'inscription n'a pas fonctionné. Vérifie ta connexion et réessaie.", 'Sign-up did not work. Check your connection and try again.');
+          })
+          .then(function () { button.disabled = false; });
       });
     });
   }
