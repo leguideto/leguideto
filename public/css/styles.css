@@ -1197,3 +1197,16 @@ a[href^="http"]:not(.btn):not(.photo-credit):not(.brand)::after {
 .head-insta::after, .insta-bande .btn::after { content: none !important; }
 @media (min-width: 800px) { .insta-bande .container { grid-template-columns: 1fr 1fr; gap: 56px; } }
 @media (max-width: 480px) { .carte-form input { padding: 12px 14px; font-size: 16px; } .carte-form .btn { padding: 12px 15px; } }
+
+/* Infolettre en haut de l'accueil */
+.nl-haut { background: #eaf3f8; border-bottom: 1px solid #d5e5ee; padding: 30px 0; }
+.nl-haut-in { display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; }
+.nl-haut-txt { flex: 1 1 380px; }
+.nl-haut h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); margin: 0 0 6px; line-height: 1.2; }
+.nl-haut-txt p { margin: 0; color: #46525a; font-size: 1.05rem; }
+.nl-haut-form { flex: 1 1 380px; max-width: 540px; }
+.nl-haut .newsletter-form { margin: 0; max-width: none; flex-wrap: nowrap; justify-content: flex-start; }
+.nl-haut .newsletter-form input[type=email] { flex: 1 1 auto; min-width: 0; background: #fff; }
+.nl-haut .newsletter-status { margin: 0; }
+.nl-haut .newsletter-status:not(:empty) { margin-top: 10px; }
+@media (max-width: 520px) { .nl-haut { padding: 24px 0; } .nl-haut .newsletter-form { flex-direction: column; align-items: stretch; } .nl-haut .newsletter-form input[type=email] { flex: none; } }
